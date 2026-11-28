@@ -188,7 +188,7 @@ namespace Console {
 
 		std::string line(std::max(1,width), ch);
 
-		std::cout << Colorize(line, ColorRole::Muted);
+		std::cout << Colorize(line, ColorRole::Muted) << '\n';
 	}
 	void PrintHeader(const std::string& title, int width)
 	{
@@ -495,7 +495,7 @@ namespace Console {
 			std::cout << " " << Colorize("[" + std::to_string(i + 1) + "]", ColorRole::Brand) << ' ' << options[i] << '\n';
 		}
 		if (includeBackOption) {
-			std::cout << Colorize("[0]", ColorRole::Muted) << ' ' << Colorize("Back", ColorRole::Muted) << '\n';
+			std::cout << " " << Colorize("[0]", ColorRole::Muted) << ' ' << Colorize("Back", ColorRole::Muted) << '\n';
 		}
 		PrintDivider('-');
 
