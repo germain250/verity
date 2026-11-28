@@ -20,7 +20,7 @@ void App::Run()
 			case 2:
 				RegisterUser();
 				break;
-			case3:
+			case 3:
 				AboutVerity();
 			default:
 			case 0:
