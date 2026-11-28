@@ -13,6 +13,8 @@ public:
 
 	void LogoutUser();
 
+	void AboutVerity();
+
 	~App();
 private:
 	User* _activeUser = nullptr;

@@ -1,46 +1,80 @@
 #include "App.h"
 #include "Console.h"
 #include "Helper.h"
+#include <iostream>
 
 void App::Run()
 {
-	const int choice = StartMenu();
+	bool running = true;
 
-	if (_activeUser == nullptr) {
-		switch (choice)
-		{
-		case 1:
-			LoginUser();
-			break;
-		case 2:
-			RegisterUser();
-			break;
-		case3:
-			Console::Pause;
-		default:
-			break;
+	while (running)
+	{
+		const int choice = StartMenu();
+
+		if (_activeUser == nullptr) {
+			switch (choice)
+			{
+			case 1:
+				LoginUser();
+				break;
+			case 2:
+				RegisterUser();
+				break;
+			case3:
+				AboutVerity();
+			default:
+			case 0:
+				running = false;
+				break;
+			}
 		}
-	}
-	else {
-		// Handle cases for the authentticated menu options
-		switch (choice)
-		{
-		default:
-		case 5:
-			LogoutUser();
-			break;
+		else {
+			// Handle cases for the authentticated menu options
+			switch (choice)
+			{
+			default:
+			case 1:
+				Console::PrintInfo("Record Income coming soon");
+				break;
+			case 2:
+				Console::PrintInfo("Record Expenses coming soon");
+				break;
+			case 3:
+				Console::PrintInfo("View Statement coming soon");
+				break;
+			case 4:
+				Console::PrintInfo("Groups coming soon");
+				break;
+			case 5:
+				LogoutUser();
+				break;
+			case 0:
+				running = false;
+				break;
+			}
 		}
 	}
 }
 
 int App::StartMenu() const
 {
-	const std::vector<std::string> guestOptions = { "Login", "Join Verity", "About Verity" }; // start menu for unauthenticated users
-	const std::vector<std::string> authenticatedOptions = { "Record Incomes", "Record Expenses", "View Statement", "Groups", "Logout"}; // start meny for authenticated users
+	const std::vector<std::string> guestOptions = {
+		"Login", 
+		"Join Verity", 
+		"About Verity"
+	}; // start menu for unauthenticated users
+
+	const std::vector<std::string> authenticatedOptions = { 
+		"Record Incomes", 
+		"Record Expenses", 
+		"View Statement", 
+		"Groups", 
+		"Logout"
+	}; // start meny for authenticated users
 
 	// check if the user in session is avaialble and render the get their choice on the designated menu
 	if (_activeUser == nullptr) {
-		return Console::PromptChoice("Welcome to Verity ", guestOptions);
+		return Console::PromptChoice("Welcome to Verity", guestOptions);
 	}
 	else {
 		return Console::PromptChoice("Welcome to Verity, " + _activeUser->FullName(), authenticatedOptions);
@@ -52,18 +86,15 @@ void App::RegisterUser()
 {
 	Console::PrintHeader("Create Account");
 
+	// get info from the user
 	std::string fullName = Console::PromptText("Full Name");
-
 	std::string userEmail = Console::PromptEmail("Email");
-
 	std::string rawPassword = Console::PromptPassword("Password");
 
 	// add the user to the users list
 	_users.push_back(new User(fullName, userEmail, Helper::HashPassword(rawPassword)));
 
 	Console::PrintSuccess("Registration Successful.");
-
-	Run();
 }
 
 
@@ -78,22 +109,15 @@ void App::LoginUser()
 	for (auto& user : _users)
 	{
 		if (userEmail == user->UserEmail() && Helper::VerifyPassword(password, user->Password())) {
+			// set the session
 			_activeUser = user;
-			break;
+			Console::PrintSuccess("Logged In Successfully");
+			return;
 		}
 	}
+	// Error out incorrect credentials
+	Console::PrintError("Incorrect email/password.");
 
-	// properly show the user updated menu if their session was saved
-	// reprompt them to login if not
-	if (_activeUser != nullptr) {
-		Console::PrintSuccess("Logged In Successfully");
-		Run();
-	}
-
-	else {
-		Console::PrintError("Incorrect email/password.");
-		LoginUser();
-	}
 }
 
 // A method that destroy the session by setting the _activeUser to nullptr
@@ -102,15 +126,21 @@ void App::LogoutUser()
 	_activeUser = nullptr;
 	Console::PrintSuccess("Logged Out successfully");
 
-	Run();
+}
+
+void App::AboutVerity()
+{
+	Console::PrintHeader("About Verity");
+	Console::PrintInfo("Verity tracks personal and group finances");
+	std::cout << "Trusted by " << Console::Colorize(std::to_string(_users.size()), Console::ColorRole::Brand) << " Individuals.";
+	Console::Pause();
 }
 
 App::~App()
 {
-	delete _activeUser;
-
 	for (const auto& user : _users) {
 		delete user;
 	}
 	_users.clear();
+	_activeUser = nullptr;
 }
