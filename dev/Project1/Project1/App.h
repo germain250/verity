@@ -12,6 +12,8 @@ public:
 	void LoginUser();
 
 	void LogoutUser();
+
+	~App();
 private:
 	User* _activeUser = nullptr;
 	std::vector<User*> _users;

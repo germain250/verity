@@ -104,3 +104,13 @@ void App::LogoutUser()
 
 	Run();
 }
+
+App::~App()
+{
+	delete _activeUser;
+
+	for (const auto& user : _users) {
+		delete user;
+	}
+	_users.clear();
+}
