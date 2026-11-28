@@ -8,6 +8,10 @@ public:
 	int StartMenu() const;
 
 	void RegisterUser();
+
+	void LoginUser();
+
+	void LogoutUser();
 private:
 	User* _activeUser = nullptr;
 	std::vector<User*> _users;

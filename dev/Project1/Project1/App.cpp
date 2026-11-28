@@ -10,6 +10,7 @@ void App::Run()
 		switch (choice)
 		{
 		case 1:
+			LoginUser();
 			break;
 		case 2:
 			RegisterUser();
@@ -22,6 +23,13 @@ void App::Run()
 	}
 	else {
 		// Handle cases for the authentticated menu options
+		switch (choice)
+		{
+		default:
+		case 5:
+			LogoutUser();
+			break;
+		}
 	}
 }
 
@@ -35,7 +43,7 @@ int App::StartMenu() const
 		return Console::PromptChoice("Welcome to Verity ", guestOptions);
 	}
 	else {
-		return Console::PromptChoice("Welcome to Verity ", guestOptions);
+		return Console::PromptChoice("Welcome to Verity, " + _activeUser->FullName(), authenticatedOptions);
 	}
 }
 
@@ -45,18 +53,54 @@ void App::RegisterUser()
 	Console::PrintHeader("Create Account");
 
 	std::string fullName = Console::PromptText("Full Name");
-	std::string userEmail = "";
 
-	// check email validity using IsValidEmail Helper
-	while (!Helper::IsValidEmail(userEmail)) {
-		userEmail = Console::PromptText("Email");
-		if (!Helper::IsValidEmail(userEmail)) {
-			Console::PrintError("Invalid email, try another one");
-		}
-	}
+	std::string userEmail = Console::PromptEmail("Email");
 
 	std::string rawPassword = Console::PromptPassword("Password");
 
 	// add the user to the users list
 	_users.push_back(new User(fullName, userEmail, Helper::HashPassword(rawPassword)));
+
+	Console::PrintSuccess("Registration Successful.");
+
+	Run();
+}
+
+
+// Login Method
+void App::LoginUser()
+{
+	// Get user details
+	std::string userEmail = Console::PromptEmail("Email");
+	std::string password = Console::PromptPassword("Password");
+
+	// Check if the users email exists in the users vector and the password matches
+	for (auto& user : _users)
+	{
+		if (userEmail == user->UserEmail() && Helper::VerifyPassword(password, user->Password())) {
+			_activeUser = user;
+			break;
+		}
+	}
+
+	// properly show the user updated menu if their session was saved
+	// reprompt them to login if not
+	if (_activeUser != nullptr) {
+		Console::PrintSuccess("Logged In Successfully");
+		Run();
+	}
+
+	else {
+		Console::PrintError("Incorrect email/password.");
+		LoginUser();
+	}
+}
+
+// A method that destroy the session by setting the _activeUser to nullptr
+void App::LogoutUser()
+{
+	_activeUser = nullptr;
+	Console::PrintSuccess("Logged Out successfully");
+
+	Run();
 }
