@@ -340,6 +340,19 @@ namespace Console {
 			return cleaned;
 		}
 	}
+	
+	// Validate email using IsValidEmail Helper
+	std::string PromptEmail(const std::string& label)
+	{
+		std::string userEmail = "";
+		while (!Helper::IsValidEmail(userEmail)) {
+			userEmail = Console::PromptText(label);
+			if (!Helper::IsValidEmail(userEmail)) {
+				Console::PrintError("Invalid email, try another one");
+			}
+		}
+		return userEmail;
+	}
 
 	// Prompt the user an optionally validated password
 	std::string PromptPassword(

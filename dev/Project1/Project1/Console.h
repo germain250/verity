@@ -59,6 +59,8 @@ namespace Console {
 		std::size_t maxLen = 128
 	);
 
+	std::string PromptEmail(const std::string& label);
+
 	std::string PromptPassword(
 		const std::string& label,
 		std::size_t minLen = 6,
