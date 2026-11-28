@@ -528,9 +528,8 @@ namespace Console {
 			std::cout << Colorize(question, ColorRole::Brand) << Colorize(" [y,n]: ", ColorRole::Muted);
 
 			std::string line;
-			if (std::getline(std::cin, line)) {
-				std::cin.clear();
-				continue;
+			if (!std::getline(std::cin, line)) {
+				return false;
 			}
 			//trim the input using Trim Helper
 			std::string cleaned = Helper::Trim(line);

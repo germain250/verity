@@ -123,9 +123,10 @@ void App::LoginUser()
 // A method that destroy the session by setting the _activeUser to nullptr
 void App::LogoutUser()
 {
-	_activeUser = nullptr;
-	Console::PrintSuccess("Logged Out successfully");
-
+	if (Console::PromptConfirm("Are you sure you want to Log Out?")) {
+		_activeUser = nullptr;
+		Console::PrintSuccess("Logged Out successfully");
+	}
 }
 
 void App::AboutVerity()
