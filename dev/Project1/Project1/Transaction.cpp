@@ -46,6 +46,7 @@ const std::string& Transaction::TransactionDescription() const
 void Transaction::IsRecurring(const bool isRecurring)
 {
 	_isRecurring = isRecurring;
+	_updatedAt = Helper::NowIsoTimestamp();
 }
 
 bool Transaction::IsRecurring() const
@@ -61,6 +62,7 @@ long long Transaction::Amount() const
 void Transaction::SetTransactionStatus(const TransactionStatus& transactionStatus)
 {
 	_transactionStatus = transactionStatus;
+	_updatedAt = Helper::NowIsoTimestamp();
 }
 
 const TransactionStatus& Transaction::GetTransactionStatus() const
