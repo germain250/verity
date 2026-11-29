@@ -22,6 +22,7 @@ void App::Run()
 				break;
 			case 3:
 				AboutVerity();
+				break;
 			default:
 			case 0:
 				running = false;
@@ -141,7 +142,6 @@ void App::AboutVerity()
 	Console::PrintHeader("About Verity");
 	Console::PrintInfo("Verity tracks personal and group finances");
 	std::cout << "Trusted by " << Console::Colorize(std::to_string(_users.size()), Console::ColorRole::Brand) << " Individuals.";
-	Console::Pause();
 }
 
 App::~App()
