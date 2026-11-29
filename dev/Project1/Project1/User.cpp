@@ -8,6 +8,11 @@ User::User(const std::string& fullName, const std::string& userEmail, const std:
 {
 }
 
+const std::string& User::UserID() const
+{
+	return _userId;
+}
+
 void User::FullName(const std::string& fullName)
 {
 	_fullName = fullName;

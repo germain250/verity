@@ -8,6 +8,8 @@ class User
 public:
 	User(const std::string& fullName, const std::string& userEmail, const std::string& password);
 
+	const std::string& UserID() const;
+
 	void FullName(const std::string& fullName);
 
 	const std::string& FullName() const;
