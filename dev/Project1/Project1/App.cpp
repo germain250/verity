@@ -35,10 +35,10 @@ void App::Run()
 			{
 			default:
 			case 1:
-				Console::PrintInfo("Record Income coming soon");
+				Transact(TransactionType::INCOME);
 				break;
 			case 2:
-				Console::PrintInfo("Record Expenses coming soon");
+				Transact(TransactionType::EXPENSE);
 				break;
 			case 3:
 				Console::PrintInfo("View Statement coming soon");
@@ -144,8 +144,47 @@ void App::AboutVerity()
 	std::cout << "Trusted by " << Console::Colorize(std::to_string(_users.size()), Console::ColorRole::Brand) << " Individuals.";
 }
 
+void App::Transact(const TransactionType& transactionType)
+{
+	if (_activeUser == nullptr) return; // validate session for safety
+
+	// Transaction Label from type
+	const std::string type = transactionType == TransactionType::INCOME ? "Income" : "Expense";
+
+	// Get User to Input the transaction details
+	std::string transactionName = Console::PromptText(type + " Name", true, 2, 50);
+	std::string transactionDescription = Console::PromptText(type + " Description", true, 10, 255);
+	long long amount = Console::PromptMoneyCents("Amount");
+	
+	// create a transaction on the heap using the constructor
+	Transaction* transaction = new Transaction(
+		_activeUser->UserID(),
+		transactionType,
+		transactionName,
+		transactionDescription,
+		amount
+	);
+	const std::string question = "Do you wish to make this a montly recurring transaction " + type + "?";
+
+	// Get User choose to make the transaction recurring or not
+	if (Console::PromptConfirm(question)) {
+		transaction->IsRecurring(true);
+	}
+
+	// push the transaction in the transactions vector
+	_transactions.push_back(transaction);
+
+	Console::PrintSuccess(type + " Created Successfully");
+}
+
 App::~App()
 {
+	for (const auto& transaction : _transactions) {
+		delete transaction;
+	}
+
+	_transactions.clear();
+
 	for (const auto& user : _users) {
 		delete user;
 	}
