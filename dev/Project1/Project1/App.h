@@ -19,5 +19,6 @@ public:
 private:
 	User* _activeUser = nullptr;
 	std::vector<User*> _users;
+	const User* GetUser(const std::string& userEmail) const;
 };
 

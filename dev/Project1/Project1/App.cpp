@@ -86,15 +86,22 @@ void App::RegisterUser()
 {
 	Console::PrintHeader("Create Account");
 
-	// get info from the user
-	std::string fullName = Console::PromptText("Full Name");
-	std::string userEmail = Console::PromptEmail("Email");
-	std::string rawPassword = Console::PromptPassword("Password");
+	while (true)
+	{
+		// get info from the user
+		std::string fullName = Console::PromptText("Full Name");
+		std::string userEmail = Console::PromptEmail("Email");
+		std::string rawPassword = Console::PromptPassword("Password");
 
-	// add the user to the users list
-	_users.push_back(new User(fullName, userEmail, Helper::HashPassword(rawPassword)));
+		// add the user to the users list after checking if the email is not in use by another user
+		if (GetUser(userEmail) == nullptr) {
+			_users.push_back(new User(fullName, userEmail, Helper::HashPassword(rawPassword)));
+			Console::PrintSuccess("Registration Successful.");
+			return;
+		}
 
-	Console::PrintSuccess("Registration Successful.");
+		Console::PrintError("Email is Taken, use a different email addresses.");
+	}
 }
 
 
@@ -144,4 +151,17 @@ App::~App()
 	}
 	_users.clear();
 	_activeUser = nullptr;
+}
+
+
+// Private Utility method to Fetch the user associated with an email adress supplied
+const User* App::GetUser(const std::string& userEmail) const
+{
+	for (const auto& user : _users) {
+		if (user->UserEmail() == userEmail) {
+			return user;
+		}
+	}
+
+	return nullptr;
 }
