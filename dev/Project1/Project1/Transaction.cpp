@@ -3,7 +3,7 @@
 
 Transaction::Transaction(
 	const std::string& userId, 
-	TransactionType& transactionType, 
+	const TransactionType& transactionType, 
 	const std::string& transactionName, 
 	const std::string& transactionDescription, 
 	const long long amount) : 
