@@ -33,9 +33,13 @@ public:
 
 	const std::string& TransactionDescription() const;
 
+	void IsRecurring(const bool isRecurring);
+
 	bool IsRecurring() const;
 
 	long long Amount() const;
+
+	void SetTransactionStatus(const TransactionStatus& transactionStatus);
 
 	const TransactionStatus& GetTransactionStatus() const;
 
@@ -44,15 +48,15 @@ public:
 	const std::string& UpdatedAt() const;
 
 private:
-	std::string _userId;
 	std::string _transactionId;
+	std::string _userId;
 	TransactionType _transactionType;
 	std::string _transactionName;
 	std::string _transactionDescription;
-	bool isRecurring = false;
+	bool _isRecurring = false;
 	long long _amount;
 	TransactionStatus _transactionStatus = TransactionStatus::PENDING;
-	std::string createdAt;
-	std::string updatedAt;
+	std::string _createdAt;
+	std::string _updatedAt;
 };
 
