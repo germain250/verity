@@ -57,6 +57,6 @@ private:
 	long long _amount;
 	TransactionStatus _transactionStatus = TransactionStatus::PENDING;
 	std::string _createdAt;
-	std::string _updatedAt;
+	std::string _updatedAt = "";
 };
 

@@ -177,6 +177,95 @@ void App::Transact(const TransactionType& transactionType)
 	Console::PrintSuccess(type + " Created Successfully");
 }
 
+void App::SetUserTransactions()
+{
+	// clear the userTransactions to avoid appending
+	_userTransactions.clear();
+
+	if (_transactions.empty() || _activeUser == nullptr) return;
+
+	for (const auto& transaction : _transactions) {
+		if (transaction->UserID() == _activeUser->UserID()) {
+			_userTransactions.push_back(transaction);
+		}
+	}
+}
+
+// userTransactionOverview Setter implementation
+void App::SetTransactionsOverview()
+{
+	_userTransactionsOverview.clear();
+	SetUserTransactions();
+
+	size_t size = _userTransactions.size();
+
+	// a vector storing the `keys to be` for the map as headers
+	std::vector<std::string> headers = {
+	"Transaction ID",
+	"User ID",
+	"Transaction Type",
+	"Transaction Name",
+	"Transaction Description",
+	"Recurring?",
+	"Amount",
+	"Transaction Status",
+	"Created At",
+	"Updated At"
+	};
+
+	// iterate through each of the user transactions
+
+	for (int headerIndex = 0;headerIndex <headers.size(); headerIndex++) {
+		// fill the vector to later contain the corresponding vector data for the 
+		// current header in iteration
+		std::vector<std::string> transactionField(size, "\t");
+
+		// iterate through
+		for (const auto& _userTransaction : _userTransactions) {
+			switch (headerIndex) {
+			case 0:
+				transactionField[headerIndex] = _userTransaction->TransactionID();
+				break;
+			case 1:
+				transactionField[headerIndex] = _userTransaction->UserID();
+				break;
+			case 2:
+				transactionField[headerIndex] = _userTransaction->GetTransactionType();
+				break;
+			case 3:
+				transactionField[headerIndex] = _userTransaction->TransactionName();
+				break;
+			case 4:
+				transactionField[headerIndex] = _userTransaction->TransactionDescription();
+				break;
+			case 5:
+				transactionField[headerIndex] = _userTransaction->IsRecurring();
+				break;
+			case 6:
+				transactionField[headerIndex] = _userTransaction->Amount();
+				break;
+			case 7:
+				transactionField[headerIndex] = _userTransaction->GetTransactionStatus();
+				break;
+			case 8:
+				transactionField[headerIndex] = _userTransaction->CreatedAt();
+				break;
+			case 9:
+				transactionField[headerIndex] = _userTransaction->UpdatedAt();
+				break;
+			}
+		}
+		_userTransactionsOverview.insert({ headers[headerIndex],transactionField});
+
+		transactionField.clear();
+	}
+
+}
+
+void App::TransactionStatement()
+{
+}
+
 App::~App()
 {
 	for (const auto& transaction : _transactions) {
