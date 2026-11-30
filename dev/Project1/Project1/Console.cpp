@@ -242,8 +242,8 @@ namespace Console {
 			widths[c] = headers[c].size();
 		}
 
-		for (const auto& row : rows) {
-			for (size_t c = 0; c < std::max(col, row.size()); c++) {
+		for (const std::vector<std::string>& row : rows) {
+			for (size_t c = 0; c < std::min(col, row.size()); c++) {
 				// have the previously saved widths from the size of column names overwritten by 
 				// whatever is longer between themselves or the length of the current cell in iteration
 				widths[c] = std::max(widths[c], row[c].size());

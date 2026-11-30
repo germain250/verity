@@ -41,7 +41,7 @@ void App::Run()
 				Transact(TransactionType::EXPENSE);
 				break;
 			case 3:
-				Console::PrintInfo("View Statement coming soon");
+				ViewStatement();
 				break;
 			case 4:
 				Console::PrintInfo("Groups coming soon");
@@ -177,6 +177,35 @@ void App::Transact(const TransactionType& transactionType)
 	Console::PrintSuccess(type + " Created Successfully");
 }
 
+void App::ViewStatement()
+{
+	if (_userTransactionsOverview.empty()) {
+		SetTransactionsOverview();
+	}
+
+
+
+	std::vector<std::string> headers = {
+		"Transaction Type",
+		"Transaction Name",
+		"Transaction Description",
+		"Recurring?",
+		"Amount",
+		"Transaction Status",
+		"Created At",
+		"Updated At"
+	};
+	std::vector<std::vector<std::string>> dataBody = {};
+
+	for (const auto& [key, row] : _userTransactionsOverview) {
+		dataBody.push_back(row);
+	}
+
+	
+
+	Console::PrintTable(headers, dataBody);
+}
+
 void App::SetUserTransactions()
 {
 	// clear the userTransactions to avoid appending
@@ -197,69 +226,23 @@ void App::SetTransactionsOverview()
 	_userTransactionsOverview.clear();
 	SetUserTransactions();
 
-	size_t size = _userTransactions.size();
+	std::vector<std::string> transactionField;
 
-	// a vector storing the `keys to be` for the map as headers
-	std::vector<std::string> headers = {
-	"Transaction ID",
-	"User ID",
-	"Transaction Type",
-	"Transaction Name",
-	"Transaction Description",
-	"Recurring?",
-	"Amount",
-	"Transaction Status",
-	"Created At",
-	"Updated At"
-	};
-
-	// iterate through each of the user transactions
-
-	for (int headerIndex = 0;headerIndex <headers.size(); headerIndex++) {
-		// fill the vector to later contain the corresponding vector data for the 
-		// current header in iteration
-		std::vector<std::string> transactionField(size, "\t");
-
-		// iterate through
-		for (const auto& _userTransaction : _userTransactions) {
-			switch (headerIndex) {
-			case 0:
-				transactionField[headerIndex] = _userTransaction->TransactionID();
-				break;
-			case 1:
-				transactionField[headerIndex] = _userTransaction->UserID();
-				break;
-			case 2:
-				transactionField[headerIndex] = _userTransaction->GetTransactionType();
-				break;
-			case 3:
-				transactionField[headerIndex] = _userTransaction->TransactionName();
-				break;
-			case 4:
-				transactionField[headerIndex] = _userTransaction->TransactionDescription();
-				break;
-			case 5:
-				transactionField[headerIndex] = _userTransaction->IsRecurring();
-				break;
-			case 6:
-				transactionField[headerIndex] = _userTransaction->Amount();
-				break;
-			case 7:
-				transactionField[headerIndex] = _userTransaction->GetTransactionStatus();
-				break;
-			case 8:
-				transactionField[headerIndex] = _userTransaction->CreatedAt();
-				break;
-			case 9:
-				transactionField[headerIndex] = _userTransaction->UpdatedAt();
-				break;
-			}
-		}
-		_userTransactionsOverview.insert({ headers[headerIndex],transactionField});
-
-		transactionField.clear();
+	// iterate through
+	size_t index = 0;
+	for (const auto& _userTransaction : _userTransactions) {
+		transactionField.push_back(std::to_string(_userTransaction->GetTransactionType()));
+		transactionField.push_back(_userTransaction->TransactionName());
+		transactionField.push_back(_userTransaction->TransactionDescription());
+		transactionField.push_back(_userTransaction->IsRecurring() ? "Yes" : "No");
+		transactionField.push_back(Helper::FormatCurrency(_userTransaction->Amount()));
+		transactionField.push_back(std::to_string(_userTransaction->GetTransactionStatus()));
+		transactionField.push_back(_userTransaction->CreatedAt());
+		transactionField.push_back(_userTransaction->UpdatedAt());
 	}
+	_userTransactionsOverview.insert({ std::to_string(index++) ,transactionField});
 
+	transactionField.clear();
 }
 
 void App::TransactionStatement()

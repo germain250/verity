@@ -25,6 +25,10 @@ private:
 	// A method that creates and save a transaction of some Type (EXPENSE Or INCOME)
 	void Transact(const TransactionType& transactionType);
 
+	// A method to visualize statements
+
+	void ViewStatement();
+
 	// A method that filters out the Transactions by the authenticated user	
 	void SetUserTransactions();
 
