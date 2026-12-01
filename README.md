@@ -22,21 +22,21 @@ Each week I will summarize my milestone activity and progress by writing a stand
 
 ### Week 1
 
-1. ### Overview
+### Overview
     
-    This past week, I completed the User, Transaction, App classes and also the Helper and Console namespaces Iimplemented user registration, sign-in, and separate menus for guest and authenticated sessions. I also implemented transaction recording, using an enum to distinguish between income and expenses, and a table to display transactions filtered by the active user.
+This past week, I completed the User, Transaction, App classes and also the Helper and Console namespaces Iimplemented user registration, sign-in, and separate menus for guest and authenticated sessions. I also implemented transaction recording, using an enum to distinguish between income and expenses, and a table to display transactions filtered by the active user.
     
-    ### Challenges
+### Challenges
     
-    The main challenge was determining how to organize my classes and their responsibilities while accounting for features I plan to implement later. I am addressing this by considering how my current implementation will accommodate future features without unnecessarily complicating the code.
+The main challenge was determining how to organize my classes and their responsibilities while accounting for features I plan to implement later. I am addressing this by considering how my current implementation will accommodate future features without unnecessarily complicating the code.
     
-    ### Accomplishments
+### Accomplishments
     
-    I particularly enjoyed working on the console UI and finding ways to present data in a more organized and readable format. I have also become more comfortable with using GitHub Issues to manage my development process.
+I particularly enjoyed working on the console UI and finding ways to present data in a more organized and readable format. I have also become more comfortable with using GitHub Issues to manage my development process.
     
-    ### Next Steps
+### Next Steps
     
-    I plan to prioritize the Group and GroupTransaction classes, allowing users to create groups, record shared expenses, and track individual contributions. I also want to start working on data persistence using File I/O.
+I plan to prioritize the Group and GroupTransaction classes, allowing users to create groups, record shared expenses, and track individual contributions. I also want to start working on data persistence using File I/O.
 ### Week 2
 
 My next stand up will go here...
