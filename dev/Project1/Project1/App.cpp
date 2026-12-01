@@ -179,29 +179,37 @@ void App::Transact(const TransactionType& transactionType)
 
 void App::ViewStatement()
 {
+	SetTransactionsOverview();
+
 	if (_userTransactionsOverview.empty()) {
-		SetTransactionsOverview();
+		return;
 	}
 
 
 
-	std::vector<std::string> headers = {
+	const std::vector<std::string> headers = {
 		"Transaction Type",
 		"Transaction Name",
 		"Transaction Description",
 		"Recurring?",
 		"Amount",
-		"Transaction Status",
+		"Status",
 		"Created At",
-		"Updated At"
 	};
 	std::vector<std::vector<std::string>> dataBody = {};
 
 	for (const auto& [key, row] : _userTransactionsOverview) {
-		dataBody.push_back(row);
-	}
 
-	
+		// corresponsing to the count of fields transaction can have so far
+		if (row.size() != 9) break;
+
+		// Displaying only the transactions whose status is Completed
+		if (row[6] == std::to_string(static_cast<int>(TransactionStatus::COMPLETED))) {
+			// Copying the row excluding first and last (transactionId and updatedAt)
+			std::vector<std::string> displayRow(row.begin() + 1, row.end() - 1);
+			dataBody.push_back(std::move(displayRow));
+		}
+	}
 
 	Console::PrintTable(headers, dataBody);
 }
@@ -231,7 +239,11 @@ void App::SetTransactionsOverview()
 	// iterate through
 	size_t index = 0;
 	for (const auto& _userTransaction : _userTransactions) {
-		transactionField.push_back(std::to_string(_userTransaction->GetTransactionType()));
+		const std::string transactionType =
+			_userTransaction->GetTransactionType() == TransactionType::INCOME ?
+			"Income" : "Expense";
+		transactionField.push_back(_userTransaction->TransactionID());
+		transactionField.push_back(transactionType);
 		transactionField.push_back(_userTransaction->TransactionName());
 		transactionField.push_back(_userTransaction->TransactionDescription());
 		transactionField.push_back(_userTransaction->IsRecurring() ? "Yes" : "No");
@@ -239,10 +251,11 @@ void App::SetTransactionsOverview()
 		transactionField.push_back(std::to_string(_userTransaction->GetTransactionStatus()));
 		transactionField.push_back(_userTransaction->CreatedAt());
 		transactionField.push_back(_userTransaction->UpdatedAt());
-	}
-	_userTransactionsOverview.insert({ std::to_string(index++) ,transactionField});
 
-	transactionField.clear();
+		_userTransactionsOverview.insert({ std::to_string(index++) ,transactionField });
+
+		transactionField.clear();
+	}
 }
 
 void App::TransactionStatement()

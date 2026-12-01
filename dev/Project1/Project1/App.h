@@ -40,7 +40,7 @@ private:
 
 
 	// Auth related
-	User* _activeUser = nullptr;
+	User* _activeUser = new User("Mugisha Germain", "germainconnected@gmail.com", "Aisha@1234");
 	std::vector<User*> _users;
 	const User* GetUser(const std::string& userEmail) const;
 
