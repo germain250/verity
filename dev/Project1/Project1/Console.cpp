@@ -317,7 +317,7 @@ namespace Console {
 			std::string line;
 
 			if (!std::getline(std::cin, line)) {
-				std::cin.clear();
+				PrintError("Unable to read Input");
 				continue;
 			}
 
@@ -366,7 +366,7 @@ namespace Console {
 			std::string line;
 
 			if (!std::getline(std::cin, line)) {
-				std::cin.clear();
+				PrintError("Unable to read Input");
 				continue;
 			}
 
@@ -401,7 +401,7 @@ namespace Console {
 			std::string line;
 
 			if (!std::getline(std::cin, line)) {
-				std::cin.clear();
+				PrintError("Unable to read Input");
 				continue;
 			}
 
@@ -447,7 +447,7 @@ namespace Console {
 			std::cout << Colorize(label, ColorRole::Brand) << " ($): ";
 			std::string line;
 			if (!std::getline(std::cin, line)) {
-				std::cin.clear();
+				PrintError("Unable to read Input");
 				continue;
 			}
 
