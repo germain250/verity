@@ -32,3 +32,4 @@ ExpenseCategory Expense::Category() const
 const std::string& Expense::Payee() const
 {
 	return _payee;
+}

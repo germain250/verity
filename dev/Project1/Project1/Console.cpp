@@ -510,9 +510,7 @@ namespace Console {
 		if (includeBackOption) {
 			std::cout << " " << Colorize("[0]", ColorRole::Muted) << ' ' << Colorize("Back", ColorRole::Muted) << '\n';
 		}
-		else {
-			std::cout << " " << Colorize("[0]", ColorRole::Muted) << ' ' << Colorize("Exit", ColorRole::Muted) << '\n';
-		}
+
 		PrintDivider('-');
 
 		// bounds of the menu choice

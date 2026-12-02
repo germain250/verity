@@ -3,6 +3,8 @@
 #include "Helper.h"
 #include <iostream>
 #include <unordered_map>
+#include "Income.h"
+#include "Expense.h"
 
 void App::Run()
 {
@@ -94,7 +96,6 @@ void App::ExecuteMenuAction(MenuAction action)
 	case MenuAction::ViewIncomes:
 		break;
 	case MenuAction::AddIncome:
-		Transact(TransactionType::INCOME);
 		break;
 	case MenuAction::UpdateIncome:
 		break;
@@ -103,7 +104,6 @@ void App::ExecuteMenuAction(MenuAction action)
 	case MenuAction::MyExpenses:
 		break;
 	case MenuAction::AddExpense:
-		Transact(TransactionType::EXPENSE);
 		break;
 	case MenuAction::UpdateExpense:
 		break;
@@ -281,37 +281,100 @@ void App::AboutVerity()
 	std::cout << "Trusted by " << Console::Colorize(std::to_string(_users.size()), Console::ColorRole::Brand) << " Individuals.";
 }
 
-void App::Transact(const TransactionType& transactionType)
+void App::RecordIncome()
 {
 	if (_activeUser == nullptr) return; // validate session for safety
 
-	// Transaction Label from type
-	const std::string type = transactionType == TransactionType::INCOME ? "Income" : "Expense";
-
 	// Get User to Input the transaction details
-	std::string transactionName = Console::PromptText(type + " Name", true, 2, 50);
-	std::string transactionDescription = Console::PromptText(type + " Description", true, 10, 255);
+	std::string transactionName = Console::PromptText("Income Name", true, 2, 50);
+	std::string transactionDescription = Console::PromptText("Income Description", true, 10, 255);
 	long long amount = Console::PromptMoneyCents("Amount");
-	
-	// create a transaction on the heap using the constructor
-	Transaction* transaction = new Transaction(
-		_activeUser->UserID(),
-		transactionType,
-		transactionName,
-		transactionDescription,
-		amount
+	std::string source = Console::PromptText(
+		"Income Source", true, 2, 100
 	);
-	const std::string question = "Do you wish to make this a montly recurring transaction " + type + "?";
+	// a vector of source as per defined IncomeSource enum
+	const std::vector<std::string> categories = { "Salary", "Business", "Investment", "Gift", "Freelance", "Refund", "Other" };
+
+	int choice = Console::PromptChoice(
+		"Income Category", categories
+	);
+	// convert the choice to expected IncomeCategory enum
+	IncomeCategory category = static_cast<IncomeCategory>(choice - 1);
 
 	// Get User choose to make the transaction recurring or not
-	if (Console::PromptConfirm(question)) {
-		transaction->IsRecurring(true);
-	}
+	bool isRecurring = Console::PromptConfirm(
+		"Is this a monthly recurring income?"
+	);
+
+	// create a transaction on the heap using the constructor
+	Income* income = new Income(
+		_activeUser->UserID(),
+		transactionName,
+		transactionDescription,
+		amount,
+		category,
+		source		
+	);
+
+	income->Recurring(isRecurring);
+
+	// push the income in the transactions vector
+	_transactions.push_back(income);
+
+	Console::PrintSuccess("Income Created Successfully");
+}
+
+void App::RecordExpense()
+{
+	if (_activeUser == nullptr) return; // validate session for safety
+
+	// Get User to Input the transaction details
+	std::string transactionName = Console::PromptText("Expense Name", true, 2, 50);
+	std::string transactionDescription = Console::PromptText("Expense Description", true, 10, 255);
+	long long amount = Console::PromptMoneyCents("Amount");
+
+	std::string payee = Console::PromptText(
+		"Payee / Merchant", true, 2, 100
+	);
+
+	// expense categories as per the enum
+	const std::vector<std::string> categories = {
+		"Food",
+		"Housing",
+		"Transportation",
+		"Utilities",
+		"Education",
+		"Healthcare",
+		"Entertainment",
+		"Shopping",
+		"Subscriptions",
+		"Other"
+	};
+
+	int choice = Console::PromptChoice("Expense Category", categories);
+
+	// convert the choice int to expected ExpenseCategory enum type
+	ExpenseCategory category = static_cast<ExpenseCategory>(choice - 1);
+
+	// // Get User choose to make the expense recurring or not 
+	bool isRecurring = Console::PromptConfirm("Is this a monthly recurring expense?");
+
+	// create a transaction on the heap using the constructor
+	Expense* expense = new Expense(
+		_activeUser->UserID(),
+		transactionName,
+		transactionDescription,
+		amount,
+		category,
+		payee
+	);
+	
+	expense->Recurring(isRecurring);
 
 	// push the transaction in the transactions vector
-	_transactions.push_back(transaction);
+	_transactions.push_back(expense);
 
-	Console::PrintSuccess(type + " Created Successfully");
+	Console::PrintSuccess("Expense Created Successfully");
 }
 
 void App::ViewStatement()
@@ -341,7 +404,7 @@ void App::ViewStatement()
 		if (row.size() != 9) break;
 
 		// Displaying only the transactions whose status is Completed
-		if (row[6] == std::to_string(static_cast<int>(TransactionStatus::COMPLETED))) {
+		if (row[6] == "Completed") {
 			// Copying the row excluding first and last (transactionId and updatedAt)
 			std::vector<std::string> displayRow(row.begin() + 1, row.end() - 1);
 			dataBody.push_back(std::move(displayRow));
@@ -375,6 +438,7 @@ void App::SetTransactionsOverview()
 
 	// iterate through
 	size_t index = 0;
+	const std::vector<std::string> statuses = { "Completed", "Pending", "Failed" };
 	for (const auto& _userTransaction : _userTransactions) {
 		const std::string transactionType =
 			_userTransaction->GetTransactionType() == TransactionType::INCOME ?
@@ -385,7 +449,7 @@ void App::SetTransactionsOverview()
 		transactionField.push_back(_userTransaction->TransactionDescription());
 		transactionField.push_back(_userTransaction->IsRecurring() ? "Yes" : "No");
 		transactionField.push_back(Helper::FormatCurrency(_userTransaction->Amount()));
-		transactionField.push_back(std::to_string(_userTransaction->GetTransactionStatus()));
+		transactionField.push_back(statuses[static_cast<int>(_userTransaction->GetTransactionStatus())]);
 		transactionField.push_back(_userTransaction->CreatedAt());
 		transactionField.push_back(_userTransaction->UpdatedAt());
 
