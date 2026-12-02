@@ -298,7 +298,7 @@ void App::RecordIncome()
 	const std::vector<std::string> categories = { "Salary", "Business", "Investment", "Gift", "Freelance", "Refund", "Other" };
 
 	int choice = Console::PromptChoice(
-		"Income Category", categories
+		"Income Category", categories, false
 	);
 	// convert the choice to expected IncomeCategory enum
 	IncomeCategory category = static_cast<IncomeCategory>(choice - 1);
@@ -353,7 +353,7 @@ void App::RecordExpense()
 		"Other"
 	};
 
-	int choice = Console::PromptChoice("Expense Category", categories);
+	int choice = Console::PromptChoice("Expense Category", categories, false);
 
 	// convert the choice int to expected ExpenseCategory enum type
 	ExpenseCategory category = static_cast<ExpenseCategory>(choice - 1);
