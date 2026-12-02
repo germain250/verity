@@ -22,7 +22,7 @@ public:
 
 	const std::string& TransactionID() const;
 
-	const TransactionType& GetTransactionType() const;
+	virtual TransactionType GetTransactionType() const = 0;
 
 	const std::string& TransactionName() const;
 
@@ -36,7 +36,7 @@ public:
 
 	void SetTransactionStatus(const TransactionStatus& transactionStatus);
 
-	const TransactionStatus& GetTransactionStatus() const;
+	TransactionStatus GetTransactionStatus() const;
 
 	const std::string& CreatedAt() const;
 
