@@ -1,12 +1,12 @@
 #pragma once
 #include <string>
 #include <vector>
-enum TransactionType {
+enum class TransactionType {
 	INCOME,
 	EXPENSE
 };
 
-enum TransactionStatus {
+enum class TransactionStatus {
 	PENDING,
 	COMPLETED,
 	FAILED
@@ -28,13 +28,13 @@ public:
 
 	const std::string& TransactionDescription() const;
 
-	void IsRecurring(const bool isRecurring);
+	void Recurring(const bool isRecurring);
 
 	bool IsRecurring() const;
 
 	long long Amount() const;
 
-	void SetTransactionStatus(const TransactionStatus& transactionStatus);
+	void SetTransactionStatus(TransactionStatus transactionStatus);
 
 	TransactionStatus GetTransactionStatus() const;
 
