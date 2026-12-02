@@ -2,84 +2,221 @@
 #include "Console.h"
 #include "Helper.h"
 #include <iostream>
+#include <unordered_map>
 
 void App::Run()
 {
 	bool running = true;
 
-	while (running)
-	{
-		const int choice = StartMenu();
+	while (true) {
+		const MenuAction action = StartMenu();
 
-		if (_activeUser == nullptr) {
-			switch (choice)
-			{
-			case 1:
-				LoginUser();
-				break;
-			case 2:
-				RegisterUser();
-				break;
-			case 3:
-				AboutVerity();
-				break;
-			default:
-			case 0:
-				running = false;
-				break;
-			}
+		if (action == MenuAction::Exit) {
+			break;
 		}
-		else {
-			// Handle cases for the authentticated menu options
-			switch (choice)
-			{
-			default:
-			case 1:
-				Transact(TransactionType::INCOME);
-				break;
-			case 2:
-				Transact(TransactionType::EXPENSE);
-				break;
-			case 3:
-				ViewStatement();
-				break;
-			case 4:
-				Console::PrintInfo("Groups coming soon");
-				break;
-			case 5:
-				LogoutUser();
-				break;
-			case 0:
-				running = false;
-				break;
-			}
-		}
+
+		ExecuteMenuAction(action);
 	}
 }
 
-int App::StartMenu() const
+MenuAction App::NavigateMenu(
+	const std::string& title,
+	const std::vector<MenuItem>& menu,
+	bool isRoot) const
 {
-	const std::vector<std::string> guestOptions = {
-		"Login", 
-		"Join Verity", 
-		"About Verity"
+	// a vector to hold the menu labels
+	std::vector<std::string> options;
+	options.reserve(menu.size());
+
+	// iterating through each item  of the menu and saving it's label in the options vector
+	for (const auto& item : menu)
+	{
+		options.push_back(item.label);
+	}
+
+	while (true)
+	{
+		// get the choice of the user using PromptChoice console helper
+		const int choice = Console::PromptChoice(title, options, !isRoot);
+
+		// everytime the choice is 0, the action is either exit or none
+		if (choice == 0)
+		{
+			return isRoot
+				? MenuAction::Exit
+				: MenuAction::None;
+		}
+		// get the selected  item
+		const MenuItem& selected = menu[choice - 1];
+
+		// calling the function recursively to re_render the menu 
+		// using the selected's children if not emppty
+		if (!selected.children.empty())
+		{
+			const MenuAction action = NavigateMenu(
+				selected.label,
+				selected.children,
+				false
+			);
+
+			if (action != MenuAction::None)
+				return action;
+
+			continue;
+		}
+
+		// returning the action of the selected option
+		return selected.action;
+	}
+}
+
+// Handle already implemented MenuAction
+void App::ExecuteMenuAction(MenuAction action)
+{
+	switch (action)
+	{
+	case MenuAction::None:
+		break;
+	case MenuAction::Login:
+		LoginUser();
+		break;
+	case MenuAction::Register:
+		RegisterUser();
+		break;
+	case MenuAction::About:
+		AboutVerity();
+		break;
+	case MenuAction::FinancialSummary:
+		ViewStatement();
+		break;
+	case MenuAction::RecentTransactions:
+		break;
+	case MenuAction::ViewIncomes:
+		break;
+	case MenuAction::AddIncome:
+		Transact(TransactionType::INCOME);
+		break;
+	case MenuAction::UpdateIncome:
+		break;
+	case MenuAction::RemoveIncome:
+		break;
+	case MenuAction::MyExpenses:
+		break;
+	case MenuAction::AddExpense:
+		Transact(TransactionType::EXPENSE);
+		break;
+	case MenuAction::UpdateExpense:
+		break;
+	case MenuAction::RemoveExpense:
+		break;
+	case MenuAction::MyBudgets:
+		break;
+	case MenuAction::CreateBudget:
+		break;
+	case MenuAction::UpdateBudget:
+		break;
+	case MenuAction::RemoveBudget:
+		break;
+	case MenuAction::ListMyGroups:
+		break;
+	case MenuAction::CreateGroup:
+		break;
+	case MenuAction::PendingInvitations:
+		break;
+	case MenuAction::ViewProfile:
+		break;
+	case MenuAction::ChangePassword:
+		break;
+	case MenuAction::ColorSetting:
+		break;
+	case MenuAction::SoundSetting:
+		break;
+	case MenuAction::Logout:
+		LogoutUser();
+		break;
+	case MenuAction::Exit:
+		break;
+	default:
+		break;
+	}
+}
+// Rendering the actual state based menu and returning
+// MenuAction associated with the selected menu
+MenuAction App::StartMenu() const
+{
+	static const std::vector<MenuItem> guestMenu = {
+		{"Login", MenuAction::Login},
+		{"Join Verity", MenuAction::Register},
+		{"About Verity", MenuAction::About},
+		{"Exit", MenuAction::Exit}
 	}; // start menu for unauthenticated users
 
-	const std::vector<std::string> authenticatedOptions = { 
-		"Record Incomes", 
-		"Record Expenses", 
-		"View Statement", 
-		"Groups", 
-		"Logout"
+	static const std::vector<MenuItem> authenticatedMenu = {
+		{
+			"Overview", MenuAction::None, {
+				{"Financial Summary", MenuAction::FinancialSummary},
+				{"Recent Transactions", MenuAction::RecentTransactions}
+			}
+		},
+		{
+			"Incomes", MenuAction::None , {
+				{"My Incomes", MenuAction::ViewIncomes},
+				{"Add Income", MenuAction::AddIncome},
+				{"Update Income", MenuAction::UpdateIncome},
+				{"Remove Income", MenuAction::RemoveIncome}
+			}
+		},
+		{
+			"Expenses", MenuAction::None, {
+				{"My Expenses", MenuAction::MyExpenses},
+				{"Add Expense", MenuAction::AddExpense},
+				{"Update Expense", MenuAction::UpdateExpense},
+				{"Remove Expense", MenuAction::RemoveExpense}
+			}
+		},
+		{
+			"Budget", MenuAction::None, {
+				{"My Budgets", MenuAction::MyBudgets},
+				{"Create Budget", MenuAction::CreateBudget},
+				{"Update Budget", MenuAction::UpdateBudget},
+				{"Remove Budget", MenuAction::RemoveBudget}
+			}
+		},
+		{
+			"Groups", MenuAction::None ,{
+				{"My Groups", MenuAction::ListMyGroups},
+				{"Create Group", MenuAction::CreateGroup},
+				{"Pending Invitations", MenuAction::PendingInvitations}
+			}
+		},
+		{
+			"My Account", MenuAction::None, {
+				{"View Profile", MenuAction::ViewProfile},
+				{"Change Password", MenuAction::ChangePassword},
+				{
+					"Preferences", MenuAction::None, {
+						{"Color Settings", MenuAction::ColorSetting},
+						{"Sound Settings", MenuAction::SoundSetting}
+					}
+				}
+			}
+		},
+		{"Logout", MenuAction::Logout},
 	}; // start meny for authenticated users
 
 	// check if the user in session is avaialble and render the get their choice on the designated menu
+
 	if (_activeUser == nullptr) {
-		return Console::PromptChoice("Welcome to Verity", guestOptions);
+		return NavigateMenu(
+			"Welcome to Verity",
+			guestMenu
+		);
 	}
-	else {
-		return Console::PromptChoice("Welcome to Verity, " + _activeUser->FullName(), authenticatedOptions);
-	}
+
+	return NavigateMenu(
+		"Welcome to Verity, " + _activeUser->FullName(),
+		authenticatedMenu
+	);
 }
 
 // A method that gets User details for registration
