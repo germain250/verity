@@ -89,9 +89,9 @@ void App::ExecuteMenuAction(MenuAction action)
 		AboutVerity();
 		break;
 	case MenuAction::FinancialSummary:
-		ViewStatement();
 		break;
 	case MenuAction::RecentTransactions:
+		RecentTransactions();
 		break;
 	case MenuAction::ViewIncomes:
 		break;
@@ -379,15 +379,13 @@ void App::RecordExpense()
 	Console::PrintSuccess("Expense Created Successfully");
 }
 
-void App::ViewStatement()
+void App::RecentTransactions()
 {
 	SetTransactionsOverview();
 
 	if (_userTransactionsOverview.empty()) {
 		return;
 	}
-
-
 
 	const std::vector<std::string> headers = {
 		"Transaction Type",
@@ -414,6 +412,13 @@ void App::ViewStatement()
 	}
 
 	Console::PrintTable(headers, dataBody);
+}
+
+void App::FinancialSummary()
+{
+	SetTransactionsOverview();
+
+
 }
 
 void App::SetUserTransactions()

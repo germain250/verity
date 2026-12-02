@@ -97,7 +97,9 @@ private:
 
 	// A method to visualize statements
 
-	void ViewStatement();
+	void RecentTransactions();
+
+	void FinancialSummary();
 
 	// A method that filters out the Transactions by the authenticated user	
 	void SetUserTransactions();
