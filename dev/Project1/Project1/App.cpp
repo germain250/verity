@@ -96,6 +96,7 @@ void App::ExecuteMenuAction(MenuAction action)
 	case MenuAction::ViewIncomes:
 		break;
 	case MenuAction::AddIncome:
+		RecordIncome();
 		break;
 	case MenuAction::UpdateIncome:
 		break;
@@ -104,6 +105,7 @@ void App::ExecuteMenuAction(MenuAction action)
 	case MenuAction::MyExpenses:
 		break;
 	case MenuAction::AddExpense:
+		RecordExpense();
 		break;
 	case MenuAction::UpdateExpense:
 		break;
@@ -438,7 +440,7 @@ void App::SetTransactionsOverview()
 
 	// iterate through
 	size_t index = 0;
-	const std::vector<std::string> statuses = { "Completed", "Pending", "Failed" };
+	const std::vector<std::string> statuses = { "Pending", "Completed", "Failed" };
 	for (const auto& _userTransaction : _userTransactions) {
 		const std::string transactionType =
 			_userTransaction->GetTransactionType() == TransactionType::INCOME ?
