@@ -15,13 +15,8 @@ enum TransactionStatus {
 class Transaction
 {
 public:
-	Transaction(
-		const std::string& userId, 
-		const TransactionType& transactionType, 
-		const std::string& transactionName, 
-		const std::string& transactionDescription, 
-		const long long amount
-	);
+	// virtual default destructor
+	virtual ~Transaction() = default;
 
 	const std::string& UserID() const;
 
@@ -47,10 +42,18 @@ public:
 
 	const std::string& UpdatedAt() const;
 
+protected:
+	// constructor accessible by the derived classes
+	Transaction(
+		const std::string& userId,
+		const std::string& transactionName,
+		const std::string& transactionDescription,
+		const long long amount
+	);
+
 private:
 	std::string _transactionId;
 	std::string _userId;
-	TransactionType _transactionType;
 	std::string _transactionName;
 	std::string _transactionDescription;
 	bool _isRecurring = false;
