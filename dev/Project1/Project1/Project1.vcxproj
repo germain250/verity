@@ -156,6 +156,7 @@
     <ClInclude Include="Helper.h" />
     <ClInclude Include="Income.h" />
     <ClInclude Include="Transaction.h" />
+    <ClInclude Include="TransactionSummary.h" />
     <ClInclude Include="User.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

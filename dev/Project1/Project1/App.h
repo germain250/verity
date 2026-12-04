@@ -1,6 +1,7 @@
 #pragma once
 #include "User.h"
 #include "Transaction.h"
+#include "TransactionSummary.h"
 
 enum class MenuAction {
 	None,
@@ -47,6 +48,7 @@ enum class MenuAction {
 	Logout,
 	Exit
 };
+
 
 // a struct to accomodate the nested structure of the menu
 // with the action to call per option
@@ -98,6 +100,8 @@ private:
 	// A method to visualize statements
 
 	void RecentTransactions();
+
+	TransactionStats GetTransactionStats() const;
 
 	void FinancialSummary();
 
