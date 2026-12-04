@@ -91,6 +91,7 @@ struct TransactionSummary
 
 struct TransactionStats
 {
+    std::vector<Transaction*> transactions;
     // Create instances of TransactionSummary for both income and expense
     TransactionSummary income;
     TransactionSummary expense;
@@ -144,6 +145,10 @@ struct TransactionStats
         case TransactionType::EXPENSE:
             expense.Add(transaction);
             break;
+        default:
+            return;
         }
+
+        transactions.push_back(transaction);
     }
 };

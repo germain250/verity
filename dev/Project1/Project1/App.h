@@ -105,16 +105,6 @@ private:
 
 	void FinancialSummary();
 
-	// A method that filters out the Transactions by the authenticated user	
-	void SetUserTransactions();
-
-	// A method that sets the _transactionsOverview
-	void SetTransactionsOverview();
-
-	// A method that displays the transaction details and statement
-	void TransactionStatement();
-
-
 	// Auth related
 	User* _activeUser = new User("Mugisha Irakoze", "germainconnected@gmail.com", "Aisha@1234");
 	std::vector<User*> _users;
@@ -122,7 +112,5 @@ private:
 
 	// Transaction related
 	std::vector<Transaction*> _transactions;
-	std::vector<Transaction*> _userTransactions;
-	std::map < std::string, std::vector<std::string>> _userTransactionsOverview;
 };
 

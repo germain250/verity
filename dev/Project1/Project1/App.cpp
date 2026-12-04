@@ -22,10 +22,7 @@ void App::Run()
 	}
 }
 
-MenuAction App::NavigateMenu(
-	const std::string& title,
-	const std::vector<MenuItem>& menu,
-	bool isRoot) const
+MenuAction App::NavigateMenu(const std::string& title, const std::vector<MenuItem>& menu, bool isRoot) const
 {
 	// a vector to hold the menu labels
 	std::vector<std::string> options;
@@ -383,33 +380,76 @@ void App::RecordExpense()
 
 void App::RecentTransactions()
 {
-	SetTransactionsOverview();
+	Console::PrintHeader("Recent Transaction");
+	// get the stats
+	TransactionStats stats = GetTransactionStats();
 
+	// table headers
 	const std::vector<std::string> headers = {
-		"Transaction Type",
-		"Transaction Name",
-		"Transaction Description",
-		"Recurring?",
+		"Type",
+		"Name",
+		"Description",
+		"Recurring",
 		"Amount",
 		"Status",
 		"Created At",
 	};
-	std::vector<std::vector<std::string>> dataBody = {};
 
-	for (const auto& [key, row] : _userTransactionsOverview) {
+	// Human readable statuses equivalent to enums
+	const std::vector<std::string> status = { "Pending", "Completed", "Failed" };
 
-		// corresponsing to the count of fields transaction can have so far
-		if (row.size() != 9) break;
+	std::vector<std::vector<std::string>> rows;
+	rows.reserve(stats.transactions.size());
 
-		// Displaying only the transactions whose status is Completed
-		if (row[6] == "Completed") {
-			// Copying the row excluding first and last (transactionId and updatedAt)
-			std::vector<std::string> displayRow(row.begin() + 1, row.end() - 1);
-			dataBody.push_back(std::move(displayRow));
-		}
+	// loop through all transactions
+	for (const auto& transaction : stats.transactions) {
+		// nullptr guard
+		if (transaction == nullptr) continue;
+
+		const std::string type = transaction->GetTransactionType() == TransactionType::INCOME
+			? "Income" 
+			: "Expense";
+
+		rows.push_back({
+			type,
+			transaction->TransactionName(),
+			transaction->TransactionDescription(),
+			transaction->IsRecurring() ? "Yes" : "No",
+			Helper::FormatCurrency(transaction->Amount()),
+			status[static_cast<int>(transaction->GetTransactionStatus())],
+			transaction->CreatedAt()
+			});
+
 	}
+	// print the table
+	Console::PrintTable(headers, rows);
 
-	Console::PrintTable(headers, dataBody);
+	// Print Total Completed Income
+	std::cout << Console::Colorize("Total Completed Income:  ", Console::ColorRole::Muted)
+		<< Colorize(
+			Helper::FormatCurrency(stats.income.completedTotal),
+			Console::ColorRole::Success
+		) << '\n';
+
+	// Print Total Completed Expenses
+	std::cout << Colorize("Total Completed Expenses: ", Console::ColorRole::Muted)
+		<< Colorize(
+			Helper::FormatCurrency(stats.expense.completedTotal),
+			Console::ColorRole::Error
+		) << '\n';
+
+	std::cout << "\n";
+
+	// Print Balance
+	const long long balance = stats.Balance();
+
+	std::cout << Console::Colorize("Available Balance", Console::ColorRole::Muted)
+		<< '\n';
+
+	std::cout << Colorize(
+		Helper::FormatCurrency(balance),
+		balance >= 0 ? Console::ColorRole::Success : Console::ColorRole::Error
+	) << "\n\n";
 }
 
 TransactionStats App::GetTransactionStats() const
@@ -583,55 +623,6 @@ void App::FinancialSummary()
 			? Console::ColorRole::Success
 			: Console::ColorRole::Error
 		) << "\n\n";
-}
-
-void App::SetUserTransactions()
-{
-	// clear the userTransactions to avoid appending
-	_userTransactions.clear();
-
-	if (_transactions.empty() || _activeUser == nullptr) return;
-
-	for (const auto& transaction : _transactions) {
-		if (transaction->UserID() == _activeUser->UserID()) {
-			_userTransactions.push_back(transaction);
-		}
-	}
-}
-
-// userTransactionOverview Setter implementation
-void App::SetTransactionsOverview()
-{
-	_userTransactionsOverview.clear();
-	SetUserTransactions();
-
-	std::vector<std::string> transactionField;
-
-	// iterate through
-	size_t index = 0;
-	const std::vector<std::string> statuses = { "Pending", "Completed", "Failed" };
-	for (const auto& _userTransaction : _userTransactions) {
-		const std::string transactionType =
-			_userTransaction->GetTransactionType() == TransactionType::INCOME ?
-			"Income" : "Expense";
-		transactionField.push_back(_userTransaction->TransactionID());
-		transactionField.push_back(transactionType);
-		transactionField.push_back(_userTransaction->TransactionName());
-		transactionField.push_back(_userTransaction->TransactionDescription());
-		transactionField.push_back(_userTransaction->IsRecurring() ? "Yes" : "No");
-		transactionField.push_back(Helper::FormatCurrency(_userTransaction->Amount()));
-		transactionField.push_back(statuses[static_cast<int>(_userTransaction->GetTransactionStatus())]);
-		transactionField.push_back(_userTransaction->CreatedAt());
-		transactionField.push_back(_userTransaction->UpdatedAt());
-
-		_userTransactionsOverview.insert({ std::to_string(index++) ,transactionField });
-
-		transactionField.clear();
-	}
-}
-
-void App::TransactionStatement()
-{
 }
 
 App::~App()
