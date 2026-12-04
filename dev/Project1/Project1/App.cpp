@@ -2,7 +2,6 @@
 #include "Console.h"
 #include "Helper.h"
 #include <iostream>
-#include <unordered_map>
 #include "Income.h"
 #include "Expense.h"
 #include <iomanip>
@@ -93,6 +92,7 @@ void App::ExecuteMenuAction(MenuAction action)
 		RecentTransactions();
 		break;
 	case MenuAction::ViewIncomes:
+		ViewIncomes();
 		break;
 	case MenuAction::AddIncome:
 		RecordIncome();
@@ -384,45 +384,7 @@ void App::RecentTransactions()
 	// get the stats
 	TransactionStats stats = GetTransactionStats();
 
-	// table headers
-	const std::vector<std::string> headers = {
-		"Type",
-		"Name",
-		"Description",
-		"Recurring",
-		"Amount",
-		"Status",
-		"Created At",
-	};
-
-	// Human readable statuses equivalent to enums
-	const std::vector<std::string> status = { "Pending", "Completed", "Failed" };
-
-	std::vector<std::vector<std::string>> rows;
-	rows.reserve(stats.transactions.size());
-
-	// loop through all transactions
-	for (const auto& transaction : stats.transactions) {
-		// nullptr guard
-		if (transaction == nullptr) continue;
-
-		const std::string type = transaction->GetTransactionType() == TransactionType::INCOME
-			? "Income" 
-			: "Expense";
-
-		rows.push_back({
-			type,
-			transaction->TransactionName(),
-			transaction->TransactionDescription(),
-			transaction->IsRecurring() ? "Yes" : "No",
-			Helper::FormatCurrency(transaction->Amount()),
-			status[static_cast<int>(transaction->GetTransactionStatus())],
-			transaction->CreatedAt()
-			});
-
-	}
-	// print the table
-	Console::PrintTable(headers, rows);
+	Helper::PrintTransactions(stats.transactions);
 
 	// Print Total Completed Income
 	std::cout << Console::Colorize("Total Completed Income:  ", Console::ColorRole::Muted)
@@ -623,6 +585,28 @@ void App::FinancialSummary()
 			? Console::ColorRole::Success
 			: Console::ColorRole::Error
 		) << "\n\n";
+}
+
+void App::ViewIncomes()
+{
+	Console::PrintHeader("My Incomes");
+	// get the stats
+	TransactionStats stats = GetTransactionStats();
+
+	Helper::PrintTransactions(stats.income.transactions);
+
+	// Print Total Completed Income
+	std::cout << Console::Colorize("Total Completed Income:  ", Console::ColorRole::Muted)
+		<< Colorize(
+			Helper::FormatCurrency(stats.income.completedTotal),
+			Console::ColorRole::Success
+		) << '\n';
+	// Expected Income
+	std::cout << Console::Colorize("Expected Income:   ", Console::ColorRole::Muted)
+		<< Console::Colorize(
+			Helper::FormatCurrency(stats.income.pendingTotal),
+			Console::ColorRole::Success
+		) << '\n';
 }
 
 App::~App()

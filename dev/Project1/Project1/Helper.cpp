@@ -180,5 +180,48 @@ namespace Helper {
 		return oss.str();
 	}
 
+	void PrintTransactions(std::vector<Transaction*> transactions)
+	{
+		// table headers
+		const std::vector<std::string> headers = {
+			"Type",
+			"Name",
+			"Description",
+			"Recurring",
+			"Amount",
+			"Status",
+			"Created At",
+		};
+
+		// Human readable statuses equivalent to enums
+		const std::vector<std::string> status = { "Pending", "Completed", "Failed" };
+
+		std::vector<std::vector<std::string>> rows;
+		rows.reserve(transactions.size());
+
+		// loop through all transactions
+		for (const auto& transaction : transactions) {
+			// nullptr guard
+			if (transaction == nullptr) continue;
+
+			const std::string type = transaction->GetTransactionType() == TransactionType::INCOME
+				? "Income"
+				: "Expense";
+
+			rows.push_back({
+				type,
+				transaction->TransactionName(),
+				transaction->TransactionDescription(),
+				transaction->IsRecurring() ? "Yes" : "No",
+				Helper::FormatCurrency(transaction->Amount()),
+				status[static_cast<int>(transaction->GetTransactionStatus())],
+				transaction->CreatedAt()
+				});
+
+		}
+		// print the table
+		Console::PrintTable(headers, rows);
+	}
+
 
 }

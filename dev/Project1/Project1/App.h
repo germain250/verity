@@ -105,6 +105,8 @@ private:
 
 	void FinancialSummary();
 
+	void ViewIncomes();
+
 	// Auth related
 	User* _activeUser = new User("Mugisha Irakoze", "germainconnected@gmail.com", "Aisha@1234");
 	std::vector<User*> _users;

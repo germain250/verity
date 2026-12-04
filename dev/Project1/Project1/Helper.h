@@ -1,6 +1,8 @@
 #pragma once
 #include <string>
 #include <vector>
+#include "Transaction.h"
+#include "Console.h"
 
 namespace Helper {
 
@@ -17,4 +19,6 @@ namespace Helper {
 	bool VerifyPassword(const std::string& plainPassword, const std::string& storedHash);
 
 	std::string NowIsoTimestamp();
+
+	void PrintTransactions(std::vector<Transaction*> transactions);
 }
