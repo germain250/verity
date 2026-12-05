@@ -142,6 +142,7 @@
   <ItemGroup>
     <ClCompile Include="App.cpp" />
     <ClCompile Include="Budget.cpp" />
+    <ClCompile Include="BudgetController.cpp" />
     <ClCompile Include="Console.cpp" />
     <ClCompile Include="Expense.cpp" />
     <ClCompile Include="Helper.cpp" />
@@ -153,6 +154,7 @@
   <ItemGroup>
     <ClInclude Include="App.h" />
     <ClInclude Include="Budget.h" />
+    <ClInclude Include="BudgetController.h" />
     <ClInclude Include="Console.h" />
     <ClInclude Include="Expense.h" />
     <ClInclude Include="Helper.h" />
