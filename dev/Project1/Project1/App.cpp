@@ -101,6 +101,7 @@ void App::ExecuteMenuAction(MenuAction action)
 		UpdateIncome();
 		break;
 	case MenuAction::RemoveIncome:
+		DeleteIncome();
 		break;
 	case MenuAction::MyExpenses:
 		break;
@@ -743,6 +744,36 @@ void App::UpdateIncome()
 	selected->Recurring(isRecurring);
 
 	Console::PrintSuccess("Income updated successfully.");
+}
+
+void App::DeleteIncome()
+{
+	Console::PrintHeader("Verity - Delete Income");
+
+	const TransactionStats stats = GetTransactionStats();
+
+	std::vector<Transaction*> incomes = stats.income.transactions;
+
+	if (incomes.empty()) {
+		Console::PrintInfo("You have no saved Incomes");
+		return;
+	}
+	std::vector<std::string> options;
+	options.reserve(incomes.size());
+	for (const auto& income : incomes) {
+		options.push_back(income->TransactionName() + "-" + Helper::FormatCurrency(income->Amount()));
+	}
+
+	int choice = Console::PromptChoice("Choose an income to delete", options);
+
+	if (!Console::PromptConfirm("Are you sure you want to delete selected income?"))
+	{
+		Console::PrintInfo("Deletion cancelled.");
+	}
+
+	incomes.erase(incomes.begin() + choice - 1);
+
+	Console::PrintSuccess("Income deleted successfully.");
 }
 
 App::~App()
