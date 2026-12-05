@@ -110,6 +110,7 @@ void App::ExecuteMenuAction(MenuAction action)
 		RecordExpense();
 		break;
 	case MenuAction::UpdateExpense:
+		UpdateExpense();
 		break;
 	case MenuAction::RemoveExpense:
 		break;
@@ -797,6 +798,138 @@ void App::ViewExpenses()
 			Helper::FormatCurrency(stats.expense.pendingTotal),
 			Console::ColorRole::Error
 		) << '\n';
+}
+
+void App::UpdateExpense()
+{
+	if (_activeUser == nullptr) return;
+
+	Console::PrintHeader("Verity - Update Expense");
+
+	const TransactionStats stats = GetTransactionStats();
+
+	const auto& expenses = stats.expense.transactions;
+
+	std::vector<Expense*> eligibleExpenses;
+	std::vector<std::string> options;
+
+	eligibleExpenses.reserve(expenses.size());
+	options.reserve(expenses.size());
+
+	// Collect eligible incomes and their corresponding options
+	for (Transaction* transaction : expenses)
+	{
+		if (transaction == nullptr) continue;
+
+		if (transaction->GetTransactionStatus() !=
+			TransactionStatus::COMPLETED) continue;
+
+		Expense* expense = dynamic_cast<Expense*>(transaction);
+
+		if (expense == nullptr) continue;
+
+		eligibleExpenses.push_back(expense);
+
+		options.push_back(
+			expense->TransactionName() + " - " +
+			Helper::FormatCurrency(expense->Amount())
+		);
+	}
+
+	if (eligibleExpenses.empty())
+	{
+		Console::PrintInfo("You have no eligible expenses to update.");
+		return;
+	}
+
+	// Select income
+	const int choice = Console::PromptChoice(
+		"Choose an expense to update", options, false
+	);
+
+	if (choice < 1 ||
+		static_cast<std::size_t>(choice) > eligibleExpenses.size())
+		return;
+
+	Expense* selected = eligibleExpenses[choice - 1];
+
+	const std::vector<std::string> categories = {
+		"Food",
+		"Housing",
+		"Transportation",
+		"Utilities",
+		"Education",
+		"Healthcare",
+		"Entertainment",
+		"Shopping",
+		"Subscriptions",
+		"Other"
+	};
+
+	// Display existing income details
+	Console::PrintHeader("Current Expense Details");
+
+	Console::PrintTable(
+		{ "Field", "Current Value" },
+		{
+			{"Transaction ID", selected->TransactionID()},
+			{"Name", selected->TransactionName()},
+			{"Description", selected->TransactionDescription()},
+			{"Amount", Helper::FormatCurrency(selected->Amount())},
+			{"Payee/Merchant", selected->Payee()},
+			{"Category", categories[
+				static_cast<std::size_t>(selected->Category())
+			]},
+			{"Recurring", selected->IsRecurring() ? "Yes" : "No"},
+			{"Created At", selected->CreatedAt()},
+			{"Updated At", selected->UpdatedAt()}
+		}
+	);
+
+	// Collect updated values
+	std::string transactionName = Console::PromptText(
+		"Update expense name", true, 2, 50
+	);
+
+	std::string transactionDescription = Console::PromptText(
+		"Update expense description", true, 10, 255
+	);
+
+	long long amount = Console::PromptMoneyCents(
+		"Update amount"
+	);
+
+	std::string payee = Console::PromptText(
+		"Update Payee/Merchant", true, 2, 100
+	);
+
+	const int categoryChoice = Console::PromptChoice(
+		"Update expense category", categories, false
+	);
+
+	if (categoryChoice < 1 ||
+		static_cast<std::size_t>(categoryChoice) > categories.size())
+		return;
+
+	ExpenseCategory category =
+		static_cast<ExpenseCategory>(categoryChoice - 1);
+
+	bool isRecurring = Console::PromptConfirm(
+		selected->IsRecurring()
+		? "Keep this as a monthly recurring expense?"
+		: "Set this as a monthly recurring expense?"
+	);
+
+	// Confirm changes before modifying the object
+	if (!Console::PromptConfirm("Save changes to this expense?"))
+	{
+		Console::PrintInfo("Expense update cancelled.");
+		return;
+	}
+
+	selected->Update(transactionName, transactionDescription, amount, category, payee);
+
+	Console::PrintSuccess("Income updated successfully.");
 }
 
 App::~App()

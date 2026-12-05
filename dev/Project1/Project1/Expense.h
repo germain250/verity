@@ -33,6 +33,14 @@ public:
 
     const std::string& Payee() const;
 
+    void Update(
+        const std::string& transactionName,
+        const std::string& transactionDescription,
+        long long amount,
+        ExpenseCategory category,
+        const std::string& payee
+    );
+
 private:
     ExpenseCategory _category;
     std::string _payee;

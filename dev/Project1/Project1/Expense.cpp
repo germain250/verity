@@ -1,4 +1,5 @@
 #include "Expense.h"
+#include "Helper.h"
 
 Expense::Expense(
 	const std::string& userId, 
@@ -32,4 +33,20 @@ ExpenseCategory Expense::Category() const
 const std::string& Expense::Payee() const
 {
 	return _payee;
+}
+
+void Expense::Update(
+	const std::string& transactionName, 
+	const std::string& transactionDescription, 
+	long long amount, 
+	ExpenseCategory category, 
+	const std::string& payee)
+{
+	_transactionName = transactionName;
+	_transactionDescription = transactionDescription;
+	_amount = amount;
+	_category = category;
+	_payee = payee;
+	_updatedAt = Helper::NowIsoTimestamp();
+
 }

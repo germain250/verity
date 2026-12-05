@@ -57,7 +57,7 @@ protected:
 		const long long amount
 	);
 
-private:
+protected:
 	std::string _transactionId;
 	std::string _userId;
 	std::string _transactionName;
