@@ -20,5 +20,5 @@ namespace Helper {
 
 	std::string NowIsoTimestamp();
 
-	void PrintTransactions(std::vector<Transaction*> transactions);
+	void PrintTransactions(std::vector<Transaction*>& transactions);
 }

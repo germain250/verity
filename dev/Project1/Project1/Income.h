@@ -30,7 +30,11 @@ public:
 
     IncomeCategory Category() const;
 
+    void Category(IncomeCategory category);
+
     const std::string& source() const;
+
+    void Source(const std::string& source);
 
 private:
     IncomeCategory _category;

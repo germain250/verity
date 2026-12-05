@@ -180,7 +180,7 @@ namespace Helper {
 		return oss.str();
 	}
 
-	void PrintTransactions(std::vector<Transaction*> transactions)
+	void PrintTransactions(std::vector<Transaction*>& transactions)
 	{
 		// table headers
 		const std::vector<std::string> headers = {

@@ -29,7 +29,17 @@ IncomeCategory Income::Category() const
 	return _category;
 }
 
+void Income::Category(IncomeCategory category)
+{
+	_category = category;
+}
+
 const std::string& Income::source() const
 {
 	return _source;
+}
+
+void Income::Source(const std::string& source)
+{
+	_source = source;
 }

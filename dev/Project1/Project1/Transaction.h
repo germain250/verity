@@ -26,13 +26,19 @@ public:
 
 	const std::string& TransactionName() const;
 
+	void TransactionName(const std::string& transactionName);
+
 	const std::string& TransactionDescription() const;
+
+	void TransactionDescription(const std::string& transactionDescription);
 
 	void Recurring(const bool isRecurring);
 
 	bool IsRecurring() const;
 
 	long long Amount() const;
+
+	void Amount(const long long amount);
 
 	void SetTransactionStatus(TransactionStatus transactionStatus);
 

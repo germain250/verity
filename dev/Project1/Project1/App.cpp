@@ -98,6 +98,7 @@ void App::ExecuteMenuAction(MenuAction action)
 		RecordIncome();
 		break;
 	case MenuAction::UpdateIncome:
+		UpdateIncome();
 		break;
 	case MenuAction::RemoveIncome:
 		break;
@@ -433,6 +434,7 @@ TransactionStats App::GetTransactionStats() const
 
 		stats.Add(transaction);
 	}
+	return stats;
 }
 
 void App::FinancialSummary()
@@ -607,6 +609,140 @@ void App::ViewIncomes()
 			Helper::FormatCurrency(stats.income.pendingTotal),
 			Console::ColorRole::Success
 		) << '\n';
+}
+
+void App::UpdateIncome()
+{
+	if (_activeUser == nullptr) return;
+
+	Console::PrintHeader("Verity - Update Income");
+
+	const TransactionStats stats = GetTransactionStats();
+
+	const auto& incomes = stats.income.transactions;
+
+	std::vector<Income*> eligibleIncomes;
+	std::vector<std::string> options;
+
+	eligibleIncomes.reserve(incomes.size());
+	options.reserve(incomes.size());
+
+	// Collect eligible incomes and their corresponding options
+	for (Transaction* transaction : incomes)
+	{
+		if (transaction == nullptr) continue;
+
+		if (transaction->GetTransactionStatus() !=
+			TransactionStatus::COMPLETED) continue;
+
+		Income* income = dynamic_cast<Income*>(transaction);
+
+		if (income == nullptr) continue;
+
+		eligibleIncomes.push_back(income);
+
+		options.push_back(
+			income->TransactionName() + " - " +
+			Helper::FormatCurrency(income->Amount())
+		);
+	}
+
+	if (eligibleIncomes.empty())
+	{
+		Console::PrintInfo("You have no eligible incomes to update.");
+		return;
+	}
+
+	// Select income
+	const int choice = Console::PromptChoice(
+		"Choose an income to update", options, false
+	);
+
+	if (choice < 1 ||
+		static_cast<std::size_t>(choice) > eligibleIncomes.size())
+		return;
+
+	Income* selected = eligibleIncomes[choice - 1];
+
+	const std::vector<std::string> categories = {
+		"Salary",
+		"Business",
+		"Investment",
+		"Gift",
+		"Freelance",
+		"Refund",
+		"Other"
+	};
+
+	// Display existing income details
+	Console::PrintHeader("Current Income Details");
+
+	Console::PrintTable(
+		{ "Field", "Current Value" },
+		{
+			{"Transaction ID", selected->TransactionID()},
+			{"Name", selected->TransactionName()},
+			{"Description", selected->TransactionDescription()},
+			{"Amount", Helper::FormatCurrency(selected->Amount())},
+			{"Source", selected->source()},
+			{"Category", categories[
+				static_cast<std::size_t>(selected->Category())
+			]},
+			{"Recurring", selected->IsRecurring() ? "Yes" : "No"},
+			{"Created At", selected->CreatedAt()},
+			{"Updated At", selected->UpdatedAt()}
+		}
+	);
+
+	// Collect updated values
+	std::string transactionName = Console::PromptText(
+		"Update income name", true, 2, 50
+	);
+
+	std::string transactionDescription = Console::PromptText(
+		"Update income description", true, 10, 255
+	);
+
+	long long amount = Console::PromptMoneyCents(
+		"Update amount"
+	);
+
+	std::string source = Console::PromptText(
+		"Update income source", true, 2, 100
+	);
+
+	const int categoryChoice = Console::PromptChoice(
+		"Update income category", categories, false
+	);
+
+	if (categoryChoice < 1 ||
+		static_cast<std::size_t>(categoryChoice) > categories.size())
+		return;
+
+	IncomeCategory category =
+		static_cast<IncomeCategory>(categoryChoice - 1);
+
+	bool isRecurring = Console::PromptConfirm(
+		selected->IsRecurring()
+		? "Keep this as a monthly recurring income?"
+		: "Set this as a monthly recurring income?"
+	);
+
+	// Confirm changes before modifying the object
+	if (!Console::PromptConfirm("Save changes to this income?"))
+	{
+		Console::PrintInfo("Income update cancelled.");
+		return;
+	}
+
+	selected->TransactionName(transactionName);
+	selected->TransactionDescription(transactionDescription);
+	selected->Amount(amount);
+	selected->Source(source);
+	selected->Category(category);
+	selected->Recurring(isRecurring);
+
+	Console::PrintSuccess("Income updated successfully.");
 }
 
 App::~App()

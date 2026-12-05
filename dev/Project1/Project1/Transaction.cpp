@@ -32,9 +32,19 @@ const std::string& Transaction::TransactionName() const
 	return _transactionName;
 }
 
+void Transaction::TransactionName(const std::string& transactionName)
+{
+	_transactionName = transactionName;
+}
+
 const std::string& Transaction::TransactionDescription() const
 {
 	return _transactionDescription;
+}
+
+void Transaction::TransactionDescription(const std::string& transactionDescription)
+{
+	_transactionDescription = transactionDescription;
 }
 
 void Transaction::Recurring(const bool isRecurring)
@@ -51,6 +61,11 @@ bool Transaction::IsRecurring() const
 long long Transaction::Amount() const
 {
 	return _amount;
+}
+
+void Transaction::Amount(const long long amount)
+{
+	_amount = amount;
 }
 
 void Transaction::SetTransactionStatus(TransactionStatus transactionStatus)
