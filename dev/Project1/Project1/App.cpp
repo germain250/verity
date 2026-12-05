@@ -113,6 +113,7 @@ void App::ExecuteMenuAction(MenuAction action)
 		UpdateExpense();
 		break;
 	case MenuAction::RemoveExpense:
+		DeleteExpense();
 		break;
 	case MenuAction::MyBudgets:
 		break;
@@ -930,6 +931,36 @@ void App::UpdateExpense()
 	selected->Update(transactionName, transactionDescription, amount, category, payee);
 
 	Console::PrintSuccess("Income updated successfully.");
+}
+
+void App::DeleteExpense()
+{
+	Console::PrintHeader("Verity - Delete Expense");
+
+	const TransactionStats stats = GetTransactionStats();
+
+	std::vector<Transaction*> expenses = stats.expense.transactions;
+
+	if (expenses.empty()) {
+		Console::PrintInfo("You have no saved Expenses");
+		return;
+	}
+	std::vector<std::string> options;
+	options.reserve(expenses.size());
+	for (const auto& expense : expenses) {
+		options.push_back(expense->TransactionName() + "-" + Helper::FormatCurrency(expense->Amount()));
+	}
+
+	int choice = Console::PromptChoice("Choose an expense to delete", options);
+
+	if (!Console::PromptConfirm("Are you sure you want to delete selected expense?"))
+	{
+		Console::PrintInfo("Deletion cancelled.");
+	}
+
+	expenses.erase(expenses.begin() + choice - 1);
+
+	Console::PrintSuccess("Expense deleted successfully.");
 }
 
 App::~App()
