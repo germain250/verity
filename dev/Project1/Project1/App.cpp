@@ -104,6 +104,7 @@ void App::ExecuteMenuAction(MenuAction action)
 		DeleteIncome();
 		break;
 	case MenuAction::MyExpenses:
+		ViewExpenses();
 		break;
 	case MenuAction::AddExpense:
 		RecordExpense();
@@ -774,6 +775,28 @@ void App::DeleteIncome()
 	incomes.erase(incomes.begin() + choice - 1);
 
 	Console::PrintSuccess("Income deleted successfully.");
+}
+
+void App::ViewExpenses()
+{
+	Console::PrintHeader("My Expenses");
+	// get the stats
+	TransactionStats stats = GetTransactionStats();
+
+	Helper::PrintTransactions(stats.expense.transactions);
+
+	// Print Total Completed Expense
+	std::cout << Console::Colorize("Total Completed Expenses:  ", Console::ColorRole::Muted)
+		<< Colorize(
+			Helper::FormatCurrency(stats.expense.completedTotal),
+			Console::ColorRole::Error
+		) << '\n';
+	// Expected Expense
+	std::cout << Console::Colorize("Expected Expense:   ", Console::ColorRole::Muted)
+		<< Console::Colorize(
+			Helper::FormatCurrency(stats.expense.pendingTotal),
+			Console::ColorRole::Error
+		) << '\n';
 }
 
 App::~App()

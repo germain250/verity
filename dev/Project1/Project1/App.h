@@ -111,6 +111,12 @@ private:
 
 	void DeleteIncome();
 
+	void ViewExpenses();
+
+	void UpdateExpense();
+
+	void DeleteExpense();
+
 	// Auth related
 	User* _activeUser = new User("Mugisha Irakoze", "germainconnected@gmail.com", "Aisha@1234");
 	std::vector<User*> _users;
