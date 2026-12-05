@@ -180,6 +180,16 @@ namespace Helper {
 		return oss.str();
 	}
 
+	std::string AddDays(const std::string& isoUTC, int daysToAdd) {
+		std::chrono::sys_seconds tp;
+		std::istringstream iss{ isoUTC };
+		iss >> std::chrono::parse("%Y-%m-%dT%H:%M:%SZ", tp);
+
+		const auto shifted = tp + std::chrono::days{ daysToAdd };
+
+		return std::format("{:%Y-%m-%dT%H:%M:%SZ}", shifted);
+	}
+
 	void PrintTransactions(std::vector<Transaction*>& transactions)
 	{
 		// table headers

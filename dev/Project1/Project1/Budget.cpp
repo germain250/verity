@@ -73,3 +73,4 @@ void Budget::Update(const std::string& name, ExpenseCategory category, long long
 const std::string& Budget::Name() const
 {
 	return _name;
+}

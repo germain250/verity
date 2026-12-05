@@ -2,6 +2,7 @@
 #include "User.h"
 #include "Transaction.h"
 #include "TransactionSummary.h"
+#include "Budget.h"
 
 enum class MenuAction {
 	None,
@@ -117,6 +118,8 @@ private:
 
 	void DeleteExpense();
 
+	void CreateBudget();
+
 	// Auth related
 	User* _activeUser = new User("Mugisha Irakoze", "germainconnected@gmail.com", "Aisha@1234");
 	std::vector<User*> _users;
@@ -124,5 +127,8 @@ private:
 
 	// Transaction related
 	std::vector<Transaction*> _transactions;
+
+	// Budget
+	std::vector<Budget*> _budgets;
 };
 

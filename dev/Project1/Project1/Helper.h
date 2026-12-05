@@ -20,5 +20,7 @@ namespace Helper {
 
 	std::string NowIsoTimestamp();
 
+	std::string AddDays(const std::string& isoUTC, int daysToAdd);
+
 	void PrintTransactions(std::vector<Transaction*>& transactions);
 }

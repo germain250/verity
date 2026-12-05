@@ -8,6 +8,7 @@
 
 void App::Run()
 {
+	std::cout << Helper::NowIsoTimestamp();
 	bool running = true;
 
 	while (true) {
@@ -118,6 +119,7 @@ void App::ExecuteMenuAction(MenuAction action)
 	case MenuAction::MyBudgets:
 		break;
 	case MenuAction::CreateBudget:
+		CreateBudget();
 		break;
 	case MenuAction::UpdateBudget:
 		break;
@@ -961,6 +963,80 @@ void App::DeleteExpense()
 	expenses.erase(expenses.begin() + choice - 1);
 
 	Console::PrintSuccess("Expense deleted successfully.");
+}
+
+
+void App::CreateBudget()
+{
+	// auth check
+	if (_activeUser == nullptr) return;
+
+	//Get the user's inputs
+
+	std::string name = Console::PromptText("Budget name", true, 2, 20);
+
+	const std::vector<std::string> categories = {
+		"Food",
+		"Housing",
+		"Transportation",
+		"Utilities",
+		"Education",
+		"Healthcare",
+		"Entertainment",
+		"Shopping",
+		"Subscriptions",
+		"Other"
+	};
+
+	int categoryChoice = Console::PromptChoice("Choose a category", categories, false);
+
+	ExpenseCategory category = static_cast<ExpenseCategory>(categoryChoice -1);
+
+	long long limit = Console::PromptMoneyCents("Maximum spending amount");
+
+	std::string startDate = "";
+	std::string endDate = "";
+
+	// Get the users confirmation to start the budget now or after some days
+	const bool startNow = Console::PromptConfirm("Start the budget today?");
+
+	int startOffsetDays = 0;
+
+	if (startNow) {
+		startDate = Helper::NowIsoTimestamp();
+	}
+	else {
+		startOffsetDays = Console::PromptInt(
+			"Start the budget in how many days from today?", 1, 365);
+		startDate = Helper::AddDays(Helper::NowIsoTimestamp(), startOffsetDays);
+	}
+
+	// Confirm from the user whether the budget remains active until deleted
+	const bool keepUntilDeleted = Console::PromptConfirm(
+		"Keep this budget active until manually deleted?");
+
+	if (keepUntilDeleted) {
+		return;
+	}
+
+	const int activeDays = Console::PromptInt("How many days should the budget stay active after its start date?", 1, 365);
+
+	endDate = Helper::AddDays(startDate, activeDays);
+
+
+	Budget* budget = new Budget(
+		_activeUser->UserID(),
+		name,
+		category,
+		limit,
+		startDate,
+		endDate
+	);
+
+	_budgets.push_back(budget);
+
+	Console::PrintSuccess("Budget has been created successsfully");
+	
 }
 
 App::~App()
