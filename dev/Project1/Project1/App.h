@@ -32,6 +32,7 @@ enum class MenuAction {
 	// Budget
 	MyBudgets,
 	CreateBudget,
+	ViewBudgetDetails,
 	UpdateBudget,
 	RemoveBudget,
 

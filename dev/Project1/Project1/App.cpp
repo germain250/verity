@@ -121,6 +121,8 @@ void App::ExecuteMenuAction(MenuAction action)
 		break;
 	case MenuAction::CreateBudget:
 		CreateBudget();
+	case MenuAction::ViewBudgetDetails:
+		DisplayBudgetDetails();
 		break;
 	case MenuAction::UpdateBudget:
 		break;
@@ -187,6 +189,7 @@ MenuAction App::StartMenu() const
 			"Budget", MenuAction::None, {
 				{"My Budgets", MenuAction::MyBudgets},
 				{"Create Budget", MenuAction::CreateBudget},
+				{"View Budget Details",  MenuAction::ViewBudgetDetails},
 				{"Update Budget", MenuAction::UpdateBudget},
 				{"Remove Budget", MenuAction::RemoveBudget}
 			}
@@ -1177,6 +1180,120 @@ void App::ViewBudgets()
 		}
 	);
 
+}
+
+void App::DisplayBudgetDetails()
+{
+	if (_activeUser == nullptr) return;
+
+	Console::PrintHeader("Verity - Budget Details");
+	// prompt and select a budget from a list of all budgets
+	Budget* selected = SelectBudget("Select a budget");
+
+	if (selected == nullptr) return;
+
+	// get the aggregated data associated with the selected budget
+	const BudgetSummary summary =
+		BudgetController::AggregateBudget(
+			selected,
+			_transactions
+		);
+
+	const std::vector<std::string> categories = {
+		"Food",
+		"Housing",
+		"Transportation",
+		"Utilities",
+		"Education",
+		"Healthcare",
+		"Entertainment",
+		"Shopping",
+		"Subscriptions",
+		"Other"
+	};
+
+	const std::vector<std::string> statuses = {
+		"Upcoming",
+		"Active",
+		"Limit Reached",
+		"Exceeded",
+		"Expired"
+	};
+
+	const std::string today =
+		Helper::NowIsoTimestamp().substr(0, 10);
+
+	const std::string utilization = std::to_string(summary.Utilization()) + "%";
+	const std::string projectedUtilization = std::to_string(summary.ProjectedUtilization()) + "%";
+
+	// Print the Budget Information table
+	Console::PrintTable(
+		{ "Budget Information", "Value" },
+		{
+			{"Budget ID", selected->BudgetID()},
+			{
+				"Category",
+				categories.at(static_cast<std::size_t>(
+					selected->Category()
+				))
+			},
+			{"Start Date", selected->StartDate()},
+			{"End Date", selected->EndDate()},
+			{
+				"Status",
+				statuses.at(static_cast<std::size_t>(
+					summary.Status(today)
+				))
+			},
+			{
+				"Budget Limit",
+				Helper::FormatCurrency(summary.Limit())
+			},
+			{
+				"Completed Expenses",
+				Helper::FormatCurrency(summary.spent)
+			},
+			{
+				"Pending Expenses",
+				Helper::FormatCurrency(summary.pending)
+			},
+			{
+				"Committed Amount",
+				Helper::FormatCurrency(summary.Committed())
+			},
+			{
+				"Remaining Amount",
+				Helper::FormatCurrency(summary.Remaining())
+			},
+			{
+				"Available Amount",
+				Helper::FormatCurrency(summary.Available())
+			},
+			{"Utilization", utilization},
+			{"Projected Utilization", projectedUtilization},
+			{
+				"Completed Transactions",
+				std::to_string(summary.completedCount)
+			},
+			{
+				"Pending Transactions",
+				std::to_string(summary.pendingCount)
+			}
+		}
+	);
+
+	Console::PrintHeader("Associated Expenses");
+	std::vector<Transaction*> expenses = summary.expenses;
+	if (expenses.empty())
+	{
+		Console::PrintInfo(
+			"No expenses associated with this budget."
+		);
+
+		return;
+	}
+
+	Helper::PrintTransactions(expenses);
 }
 
 App::~App()

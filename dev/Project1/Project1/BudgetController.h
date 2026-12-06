@@ -28,12 +28,12 @@ struct BudgetSummary {
 		return Limit() - spent;
 	}
 
-	long long Commited() const {
+	long long Committed() const {
 		return spent + pending;
 	}
 
 	long long Available() const {
-		return Limit() - Commited();
+		return Limit() - Committed();
 	}
 
 	// Percentage of the already spent
@@ -47,7 +47,7 @@ struct BudgetSummary {
 	double ProjectedUtilization() const {
 		if (Limit() <= 0) return 0.0;
 
-		return static_cast<double>(Commited()) / Limit() * 100.00;
+		return static_cast<double>(Committed()) / Limit() * 100.00;
 	}
 
 	bool IsExceeded() const {
