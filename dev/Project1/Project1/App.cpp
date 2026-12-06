@@ -371,8 +371,90 @@ void App::RecordExpense()
 	// convert the choice int to expected ExpenseCategory enum type
 	ExpenseCategory category = static_cast<ExpenseCategory>(choice - 1);
 
+	// Validate Expense against budget
+
+	const BudgetStats stats = GetBudgetStats();
+
+	const BudgetValidation validation = BudgetController::ValidateExpense(stats, category, amount);
+
+	if (!validation.allowed) {
+		Console::PrintError(validation.message);
+		return;
+	}
+
+	if (validation.hasBudget)
+	{
+		Console::PrintHeader("Budget Impact");
+
+		Console::PrintTable(
+			{ "Metric", "Amount" },
+			{
+				{
+					"Budget Limit",
+					Helper::FormatCurrency(validation.limit)
+				},
+				{
+					"Currently Committed",
+					Helper::FormatCurrency(
+						validation.spent + validation.pending
+					)
+				},
+				{
+					"Available Before Expense",
+					Helper::FormatCurrency(validation.available)
+				},
+				{
+					"Proposed Expense",
+					Helper::FormatCurrency(amount)
+				},
+				{
+					"Projected Spending",
+					Helper::FormatCurrency(
+						validation.ProjectedSpending()
+					)
+				},
+				{
+					"Available After Expense",
+					Helper::FormatCurrency(
+						validation.ProjectedRemaining()
+					)
+				}
+			}
+		);
+
+		if (validation.nearLimit)
+		{
+			Console::PrintWarning(validation.message);
+		}
+		else
+		{
+			Console::PrintInfo(validation.message);
+		}
+	}
+
 	// // Get User choose to make the expense recurring or not 
 	bool isRecurring = Console::PromptConfirm("Is this a monthly recurring expense?");
+
+	// Display final expense details before saving
+	Console::PrintHeader("Expense Summary");
+
+	Console::PrintTable(
+		{ "Field", "Value" },
+		{
+			{"Name", transactionName},
+			{"Description", transactionDescription},
+			{"Payee", payee},
+			{"Category", categories[choice - 1]},
+			{"Amount", Helper::FormatCurrency(amount)},
+			{"Recurring", isRecurring ? "Yes" : "No"}
+		}
+	);
+
+	if (!Console::PromptConfirm("Confirm and save expense?"))
+	{
+		Console::PrintInfo("Expense creation cancelled.");
+		return;
+	}
 
 	// create a transaction on the heap using the constructor
 	Expense* expense = new Expense(
