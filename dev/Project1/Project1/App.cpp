@@ -117,6 +117,7 @@ void App::ExecuteMenuAction(MenuAction action)
 		DeleteExpense();
 		break;
 	case MenuAction::MyBudgets:
+		ViewBudgets();
 		break;
 	case MenuAction::CreateBudget:
 		CreateBudget();
@@ -1039,6 +1040,145 @@ void App::CreateBudget()
 	
 }
 
+BudgetStats App::GetBudgetStats(const std::string& excludedTransactionId) const
+{
+	// if there is no auth user
+	if (_activeUser == nullptr) return BudgetStats{};
+	return BudgetController::AggregateBudgets(
+		_activeUser->UserID(),
+		_budgets,
+		_transactions,
+		Helper::NowIsoTimestamp().substr(0, 10),
+		excludedTransactionId
+	);
+}
+// A utility to list available options and select one for delete, update details operations
+Budget* App::SelectBudget(const std::string& title) const
+{
+	if (_activeUser == nullptr) return nullptr;
+
+	const BudgetStats stats= GetBudgetStats();
+
+	if (stats.budgets.empty()) {
+		Console::PrintInfo("You have no registered Budget!");
+		return nullptr;
+	}
+
+	const std::vector<std::string> categories = {
+		"Food",
+		"Housing",
+		"Transportation",
+		"Utilities",
+		"Education",
+		"Healthcare",
+		"Entertainment",
+		"Shopping",
+		"Subscriptions",
+		"Other"
+	};
+
+	std::vector<std::string> options;
+	options.reserve(stats.Count());
+	
+	for (const auto& summary : stats.budgets) {
+		Budget* budget = summary.budget;
+
+		options.push_back(
+			categories.at(static_cast<size_t>(
+				budget->Category())) + "-" + Helper::FormatCurrency(budget->Limit()) +
+			" (" + budget->StartDate() + " to " + budget->EndDate() + ")"
+		);
+	}
+
+	const int choice = Console::PromptChoice(title, options, true);
+
+	// return the choosen budget
+	return stats.budgets[choice - 1].budget;
+
+}
+
+void App::ViewBudgets()
+{
+	if (_activeUser == nullptr) return;
+
+	Console::PrintHeader("Verity - My Budgets");
+
+	const BudgetStats stats = GetBudgetStats();
+
+	if (stats.budgets.empty()) {
+		Console::PrintInfo("You have no registered Budgets");
+		return;
+	}
+
+	const std::string today = Helper::NowIsoTimestamp().substr(0, 10);
+
+	const std::vector<std::string> categories = {
+		"Food",
+		"Housing",
+		"Transportation",
+		"Utilities",
+		"Education",
+		"Healthcare",
+		"Entertainment",
+		"Shopping",
+		"Subscriptions",
+		"Other"
+	};
+
+	const std::vector<std::string> statuses = { "Upcoming","Active","Limit Reached","Exceeded","Expired" };
+
+	const std::vector<std::string> headers = {
+		"Category",
+		"Limit",
+		"Spent",
+		"Pending",
+		"Available",
+		"Usage",
+		"Status"
+	};
+
+	std::vector<std::vector<std::string>> rows;
+
+	rows.reserve(stats.Count());
+
+	for (const auto& summary : stats.budgets) {
+		const std::string utilization = std::to_string(summary.Utilization()) + "%";
+
+		rows.push_back({
+			categories.at(static_cast<size_t>(summary.budget->Category())),
+			Helper::FormatCurrency(summary.Limit()),
+			Helper::FormatCurrency(summary.spent),
+			Helper::FormatCurrency(summary.pending),
+			Helper::FormatCurrency(summary.Available()),
+			utilization,
+			statuses.at(static_cast<size_t>(
+				summary.Status(today)
+			))
+		});
+
+	}
+
+	Console::PrintTable(headers, rows);
+
+	Console::PrintHeader("Active Budget Overview");
+
+	Console::PrintTable(
+		{ "Metric", "Value" },
+		{
+			{"Total Budget", Helper::FormatCurrency(stats.totalLimit)},
+			{"Total Spent", Helper::FormatCurrency(stats.totalSpent)},
+			{"Total Pending", Helper::FormatCurrency(stats.totalPending)},
+			{"Total Available", Helper::FormatCurrency(stats.Available())},
+			{"Active Budgets", std::to_string(stats.activeCount)},
+			{"Upcoming Budgets", std::to_string(stats.upcomingCount)},
+			{"Expired Budgets", std::to_string(stats.expiredCount)},
+			{"Exceeded budgets", std::to_string(stats.exceededCount)},
+			{"Budgets Near Limit", std::to_string(stats.nearLimitCount)}
+		}
+	);
+
+}
+
 App::~App()
 {
 	for (const auto& transaction : _transactions) {
@@ -1054,6 +1194,19 @@ App::~App()
 	_activeUser = nullptr;
 }
 
+
+void App::DeleteBudget()
+{
+	Budget* budget = SelectBudget("Select budget to delete");
+	if (budget == nullptr) return;
+
+	if (!Console::PromptConfirm("Are you sure you want to delete this budget?")) {
+
+	}
+	else {
+
+	}
+}
 
 // Private Utility method to Fetch the user associated with an email adress supplied
 const User* App::GetUser(const std::string& userEmail) const

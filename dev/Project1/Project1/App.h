@@ -3,6 +3,7 @@
 #include "Transaction.h"
 #include "TransactionSummary.h"
 #include "Budget.h"
+#include "BudgetController.h"
 
 enum class MenuAction {
 	None,
@@ -119,6 +120,21 @@ private:
 	void DeleteExpense();
 
 	void CreateBudget();
+
+	// Budget utilities
+	BudgetStats GetBudgetStats(
+		const std::string& excludedTransactionId = ""
+	) const;
+
+	Budget* SelectBudget(const std::string& title) const;
+
+	void ViewBudgets();
+
+	void DisplayBudgetDetails();
+
+	void UpdateBudget();
+
+	void DeleteBudget();
 
 	// Auth related
 	User* _activeUser = new User("Mugisha Irakoze", "germainconnected@gmail.com", "Aisha@1234");
