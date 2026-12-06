@@ -14,7 +14,7 @@ public:
 		std::string endDate );
 
 	const std::string& BudgetID() const;
-	const std::string& userID() const;
+	const std::string& UserID() const;
 	const std::string& Name() const;
 
 	ExpenseCategory Category() const;

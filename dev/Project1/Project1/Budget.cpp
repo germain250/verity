@@ -25,7 +25,7 @@ const std::string& Budget::BudgetID() const
 	return _budgetId;
 }
 
-const std::string& Budget::userID() const
+const std::string& Budget::UserID() const
 {
 	return _userId;
 }

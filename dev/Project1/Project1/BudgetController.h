@@ -14,11 +14,11 @@ struct BudgetSummary {
 	Budget* budget = nullptr;
 	std::vector<Transaction*> expenses;
 
-	long long spent;
-	long long pending;
+	long long spent = 0;
+	long long pending = 0;
 
-	int completedCount;
-	int pendingCount;
+	int completedCount = 0;
+	int pendingCount = 0;
 
 	long long Limit() const {
 		return budget != nullptr ? budget->Limit() : 0;
@@ -81,13 +81,17 @@ struct BudgetSummary {
 
 // Aggregated data associated with all budgets by the user
 struct BudgetStats {
-	std::vector<Budget*> budgets;
+	std::vector<BudgetSummary> budgets;
 
 	long long totalLimit = 0;
 	long long totalSpent = 0;
 	long long totalPending = 0;
 
 	int activeCount = 0;
+	int upcomingCount = 0;
+	int expiredCount = 0;
+	int exceededCount = 0;
+
 	int limitReachedCount = 0;
 	int nearLimitCount = 0;
 
@@ -116,7 +120,7 @@ struct BudgetStats {
 
 	const BudgetSummary* FindActiveBudget(ExpenseCategory category) const;
 
-	const BudgetSummary FindBudget(const std::string& budgetId) const;
+	const BudgetSummary* FindBudget(const std::string& budgetId) const;
 
 	void Add(const BudgetSummary& summary, const std::string& date);
 };
@@ -130,9 +134,9 @@ struct BudgetValidation {
 	long long spent = 0;
 	long long pending = 0;
 	long long requestedAmount = 0;
-	long long avaialble;
+	long long available = 0;
 
-	std::string BudgetId;
+	std::string budgetId;
 	std::string message;
 
 	long long ProjectedSpending() const {
@@ -150,5 +154,37 @@ struct BudgetValidation {
 
 namespace BudgetController {
 
+	// return aggregated budget data
+	BudgetSummary AggregateBudget(
+		Budget* budget, 
+		const std::vector<Transaction*>& transactions, 
+		const std::string& excludedTransactionId = ""
+	);
+
+	// return Aggregated data across all budgets
+	BudgetStats AggregateBudgets(
+		const std::string& userId,
+		const std::vector<Budget*>& budgets,
+		const std::vector<Transaction*>& transactions,
+		const std::string& date,
+		const std::string& excludedTransactionId = ""
+	);
+
+	// Return BudgetValidation booleans to validate the expense before saving
+	BudgetValidation ValidateExpense(
+		const BudgetStats& stats,
+		ExpenseCategory category,
+		long long amount
+	);
+
+	// Method to validate an already actve budget covering a certain category
+	bool HasOverlappingBudget(
+		const std::vector<Budget*>& budgets,
+		const std::string& userId,
+		ExpenseCategory category,
+		const std::string& startDate,
+		const std::string& endDate,
+		const std::string& excludedBudgetId = ""
+	);
 }
 
