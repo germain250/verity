@@ -126,6 +126,7 @@ void App::ExecuteMenuAction(MenuAction action)
 		DisplayBudgetDetails();
 		break;
 	case MenuAction::UpdateBudget:
+		UpdateBudget();
 		break;
 	case MenuAction::RemoveBudget:
 		DeleteBudget();
@@ -1296,6 +1297,97 @@ void App::DisplayBudgetDetails()
 	}
 
 	Helper::PrintTransactions(expenses);
+}
+
+void App::UpdateBudget()
+{
+	Console::PrintHeader("Verity - Update Budget");
+
+	Budget* selected = SelectBudget("Select a budget to update");
+	if (selected == nullptr) return;
+
+	const std::vector<std::string> categories = {
+		"Food",
+		"Housing",
+		"Transportation",
+		"Utilities",
+		"Education",
+		"Healthcare",
+		"Entertainment",
+		"Shopping",
+		"Subscriptions",
+		"Other"
+	};
+
+	const BudgetSummary current = BudgetController::AggregateBudget(selected, _transactions);
+
+	// Display current budget's information
+
+	Console::PrintTable(
+		{ "Field", "Current Value" },
+		{
+			{"Category", categories.at(static_cast<size_t>(selected->Category()))},
+			{"Limit", Helper::FormatCurrency(selected->Limit())},
+			{"Commited", Helper::FormatCurrency(current.Committed())},
+			{"Start Date", selected->StartDate()},
+			{"End Date", selected->EndDate()}
+		}
+	);
+	const std::string name = Console::PromptText("Updated Budget name", 2, 20);
+	const int choice = Console::PromptChoice("Update Budget Category", categories, false);
+
+	const ExpenseCategory category = static_cast<ExpenseCategory>(choice - 1);
+
+	const long long limit = Console::PromptMoneyCents("Update Budget Limit");
+
+	if(
+		BudgetController::HasOverlappingBudget(
+			_budgets,
+			_activeUser->UserID(),
+			category,
+			selected->StartDate(), 
+			selected->EndDate(), 
+			selected->BudgetID()))
+	{
+		Console::PrintError("The proposed budget overlaps an existing budget");
+		return;
+	}
+	// Create a temporary copy to evaluate the proposed changes
+	Budget proposed = *selected;
+
+	proposed.Update(name, category, limit);
+
+	// Aggregate expenses against the proposed budget definition
+	const BudgetSummary projected =	BudgetController::AggregateBudget(&proposed, _transactions);
+
+	if (projected.Committed() > limit)
+	{
+		Console::PrintError(
+			"Budget limit cannot be lower than committed expenses."
+		);
+
+		Console::PrintTable(
+			{ "Metric", "Amount" },
+			{
+				{"Proposed Limit",Helper::FormatCurrency(limit)},
+				{"Committed Expenses",Helper::FormatCurrency(projected.Committed())},
+				{"Shortfall",Helper::FormatCurrency(projected.Committed() - limit)}
+			}
+		);
+
+		return;
+	}
+
+	// Confirm before applying changes
+	if (!Console::PromptConfirm("Save budget changes?"))
+	{
+		Console::PrintInfo("Budget update cancelled.");
+		return;
+	}
+
+	selected->Update(name, category, limit);
+
+	Console::PrintSuccess("Budget updated successfully.");
 }
 
 App::~App()

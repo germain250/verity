@@ -60,13 +60,11 @@ const std::string& Budget::UpdatedAt() const
 	return _updatedAt;
 }
 
-void Budget::Update(const std::string& name, ExpenseCategory category, long long limit, std::string startDate, std::string endDate)
+void Budget::Update(const std::string& name, ExpenseCategory category, long long limit)
 {
 	_name = name;
 	_category = category;
 	_limit = limit;
-	_startDate = startDate;
-	_endDate = endDate;
 	_updatedAt = Helper::NowIsoTimestamp();
 }
 

@@ -29,9 +29,7 @@ public:
 	void Update(
 		const std::string& name,
 		ExpenseCategory category,
-		long long limit,
-		std::string startDate,
-		std::string endDate);
+		long long limit);
 private:
 	std::string _budgetId;
 	std::string _userId;
