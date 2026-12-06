@@ -1023,13 +1023,15 @@ void App::CreateBudget()
 		"Keep this budget active until manually deleted?");
 
 	if (keepUntilDeleted) {
-		return;
+		endDate = "9999-12-31";
 	}
 
 	const int activeDays = Console::PromptInt("How many days should the budget stay active after its start date?", 1, 365);
 
 	endDate = Helper::AddDays(startDate, activeDays);
 
+	startDate = startDate.substr(0, 10);
+	endDate = endDate.substr(0, 10);
 
 	Budget* budget = new Budget(
 		_activeUser->UserID(),
