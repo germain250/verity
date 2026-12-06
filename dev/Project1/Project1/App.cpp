@@ -121,12 +121,14 @@ void App::ExecuteMenuAction(MenuAction action)
 		break;
 	case MenuAction::CreateBudget:
 		CreateBudget();
+		break;
 	case MenuAction::ViewBudgetDetails:
 		DisplayBudgetDetails();
 		break;
 	case MenuAction::UpdateBudget:
 		break;
 	case MenuAction::RemoveBudget:
+		DeleteBudget();
 		break;
 	case MenuAction::ListMyGroups:
 		break;
@@ -1314,15 +1316,52 @@ App::~App()
 
 void App::DeleteBudget()
 {
-	Budget* budget = SelectBudget("Select budget to delete");
-	if (budget == nullptr) return;
+	Console::PrintHeader("Verity - Delete Budget");
+	Budget* selected = SelectBudget("Select budget to delete");
+	if (selected == nullptr) return;
+
+	const BudgetSummary summary = BudgetController::AggregateBudget(selected, _transactions);
+
+	// Show the user the Info they are about to delete
+	Console::PrintTable(
+		{ "Budget Information", "Value" },
+		{
+			{"Budget ID", selected->BudgetID()},
+			{"Start Date", selected->StartDate()},
+			{"End Date", selected->EndDate()},
+			{
+				"Budget Limit",
+				Helper::FormatCurrency(summary.Limit())
+			},
+			{
+				"Amount Spent",
+				Helper::FormatCurrency(summary.spent)
+			},
+			{
+				"Associated Expenses",
+				std::to_string(summary.expenses.size())
+			}
+		}
+	);
+
+	Console::PrintInfo("Deleting this budget will not delete associated expenses");
 
 	if (!Console::PromptConfirm("Are you sure you want to delete this budget?")) {
-
+		Console::PrintInfo("Budget deletion cancelled.");
+		return;
 	}
-	else {
 
+	auto it = std::find(_budgets.begin(), _budgets.end(), selected);
+
+	if (it == _budgets.end()) {
+		Console::PrintError("Budget not found");
+		return;
 	}
+
+	delete *it;
+	_budgets.erase(it);
+
+	Console::PrintSuccess("Budget deleted Successfully.");
 }
 
 // Private Utility method to Fetch the user associated with an email adress supplied
