@@ -1335,7 +1335,7 @@ void App::UpdateBudget()
 			{"End Date", selected->EndDate()}
 		}
 	);
-	const std::string name = Console::PromptText("Updated Budget name", 2, 20);
+	const std::string name = Console::PromptText("Updated Budget name", true, 2, 20);
 	const int choice = Console::PromptChoice("Update Budget Category", categories, false);
 
 	const ExpenseCategory category = static_cast<ExpenseCategory>(choice - 1);
