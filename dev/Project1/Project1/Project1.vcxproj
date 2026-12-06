@@ -145,6 +145,7 @@
     <ClCompile Include="BudgetController.cpp" />
     <ClCompile Include="Console.cpp" />
     <ClCompile Include="Expense.cpp" />
+    <ClCompile Include="Group.cpp" />
     <ClCompile Include="Helper.cpp" />
     <ClCompile Include="Income.cpp" />
     <ClCompile Include="main.cpp" />
@@ -157,6 +158,7 @@
     <ClInclude Include="BudgetController.h" />
     <ClInclude Include="Console.h" />
     <ClInclude Include="Expense.h" />
+    <ClInclude Include="Group.h" />
     <ClInclude Include="Helper.h" />
     <ClInclude Include="Income.h" />
     <ClInclude Include="Transaction.h" />
