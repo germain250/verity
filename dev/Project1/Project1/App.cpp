@@ -134,6 +134,7 @@ void App::ExecuteMenuAction(MenuAction action)
 	case MenuAction::ListMyGroups:
 		break;
 	case MenuAction::CreateGroup:
+		CreateGroup();
 		break;
 	case MenuAction::PendingInvitations:
 		break;
@@ -1538,6 +1539,20 @@ void App::DeleteBudget()
 	_budgets.erase(it);
 
 	Console::PrintSuccess("Budget deleted Successfully.");
+}
+
+void App::CreateGroup()
+{
+	if (_activeUser == nullptr) return;
+	Console::PrintHeader("Verity - Create Group");
+
+	const std::string name = Console::PromptText("Group name");
+
+	Group* group = new Group(name, _activeUser->UserID());
+
+	_groups.push_back(group);
+
+	Console::PrintSuccess("Successfully Created Group");
 }
 
 // Private Utility method to Fetch the user associated with an email adress supplied

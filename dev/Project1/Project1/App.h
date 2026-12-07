@@ -4,6 +4,7 @@
 #include "TransactionSummary.h"
 #include "Budget.h"
 #include "BudgetController.h"
+#include "Group.h"
 
 enum class MenuAction {
 	None,
@@ -137,6 +138,8 @@ private:
 
 	void DeleteBudget();
 
+	void CreateGroup();
+
 	// Auth related
 	User* _activeUser = new User("Mugisha Irakoze", "germainconnected@gmail.com", "Aisha@1234");
 	std::vector<User*> _users;
@@ -147,5 +150,8 @@ private:
 
 	// Budget
 	std::vector<Budget*> _budgets;
+
+	//Groups
+	std::vector<Group*> _groups;
 };
 
