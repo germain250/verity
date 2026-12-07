@@ -8,7 +8,7 @@ Group::Group(const std::string& name, const std::string& userId) : _groupId(Help
 
 const std::vector<std::string>& Group::Members() const
 {
-	_members;
+	return _members;
 }
 
 void Group::AddMember(const std::string& userId)
