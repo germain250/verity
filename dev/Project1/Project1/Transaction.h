@@ -1,12 +1,12 @@
 #pragma once
 #include <string>
 #include <vector>
-enum TransactionType {
+enum class TransactionType {
 	INCOME,
 	EXPENSE
 };
 
-enum TransactionStatus {
+enum class TransactionStatus {
 	PENDING,
 	COMPLETED,
 	FAILED
@@ -15,42 +15,51 @@ enum TransactionStatus {
 class Transaction
 {
 public:
-	Transaction(
-		const std::string& userId, 
-		const TransactionType& transactionType, 
-		const std::string& transactionName, 
-		const std::string& transactionDescription, 
-		const long long amount
-	);
+	// virtual default destructor
+	virtual ~Transaction() = default;
 
 	const std::string& UserID() const;
 
 	const std::string& TransactionID() const;
 
-	const TransactionType& GetTransactionType() const;
+	virtual TransactionType GetTransactionType() const = 0;
 
 	const std::string& TransactionName() const;
 
+	void TransactionName(const std::string& transactionName);
+
 	const std::string& TransactionDescription() const;
 
-	void IsRecurring(const bool isRecurring);
+	void TransactionDescription(const std::string& transactionDescription);
+
+	void Recurring(const bool isRecurring);
 
 	bool IsRecurring() const;
 
 	long long Amount() const;
 
-	void SetTransactionStatus(const TransactionStatus& transactionStatus);
+	void Amount(const long long amount);
 
-	const TransactionStatus& GetTransactionStatus() const;
+	void SetTransactionStatus(TransactionStatus transactionStatus);
+
+	TransactionStatus GetTransactionStatus() const;
 
 	const std::string& CreatedAt() const;
 
 	const std::string& UpdatedAt() const;
 
-private:
+protected:
+	// constructor accessible by the derived classes
+	Transaction(
+		const std::string& userId,
+		const std::string& transactionName,
+		const std::string& transactionDescription,
+		const long long amount
+	);
+
+protected:
 	std::string _transactionId;
 	std::string _userId;
-	TransactionType _transactionType;
 	std::string _transactionName;
 	std::string _transactionDescription;
 	bool _isRecurring = false;
