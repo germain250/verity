@@ -8,7 +8,6 @@
 
 void App::Run()
 {
-	std::cout << Helper::NowIsoTimestamp();
 	bool running = true;
 
 	while (true) {
