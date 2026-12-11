@@ -152,7 +152,7 @@ struct BudgetValidation {
 	}
 };
 
-namespace BudgetController {
+namespace BudgetRules {
 
 	// return aggregated budget data
 	BudgetSummary AggregateBudget(

@@ -249,7 +249,7 @@ void App::RecordExpense()
 
 	const BudgetStats stats = GetBudgetStats();
 
-	const BudgetValidation validation = BudgetController::ValidateExpense(stats, category, amount);
+	const BudgetValidation validation = BudgetRules::ValidateExpense(stats, category, amount);
 
 	if (!validation.allowed) {
 		Console::PrintError(validation.message);
@@ -1008,7 +1008,7 @@ BudgetStats App::GetBudgetStats(const std::string& excludedTransactionId) const
 {
 	// if there is no auth user
 	if (_activeUser == nullptr) return BudgetStats{};
-	return BudgetController::AggregateBudgets(
+	return BudgetRules::AggregateBudgets(
 		_activeUser->UserID(),
 		_budgets,
 		_transactions,
@@ -1155,7 +1155,7 @@ void App::DisplayBudgetDetails()
 
 	// get the aggregated data associated with the selected budget
 	const BudgetSummary summary =
-		BudgetController::AggregateBudget(
+		BudgetRules::AggregateBudget(
 			selected,
 			_transactions
 		);
@@ -1277,7 +1277,7 @@ void App::UpdateBudget()
 		"Other"
 	};
 
-	const BudgetSummary current = BudgetController::AggregateBudget(selected, _transactions);
+	const BudgetSummary current = BudgetRules::AggregateBudget(selected, _transactions);
 
 	// Display current budget's information
 
@@ -1299,7 +1299,7 @@ void App::UpdateBudget()
 	const long long limit = Console::PromptMoneyCents("Update Budget Limit");
 
 	if(
-		BudgetController::HasOverlappingBudget(
+		BudgetRules::HasOverlappingBudget(
 			_budgets,
 			_activeUser->UserID(),
 			category,
@@ -1316,7 +1316,7 @@ void App::UpdateBudget()
 	proposed.Update(name, category, limit);
 
 	// Aggregate expenses against the proposed budget definition
-	const BudgetSummary projected =	BudgetController::AggregateBudget(&proposed, _transactions);
+	const BudgetSummary projected =	BudgetRules::AggregateBudget(&proposed, _transactions);
 
 	if (projected.Committed() > limit)
 	{
@@ -1370,7 +1370,7 @@ void App::DeleteBudget()
 	Budget* selected = SelectBudget("Select budget to delete");
 	if (selected == nullptr) return;
 
-	const BudgetSummary summary = BudgetController::AggregateBudget(selected, _transactions);
+	const BudgetSummary summary = BudgetRules::AggregateBudget(selected, _transactions);
 
 	// Show the user the Info they are about to delete
 	Console::PrintTable(

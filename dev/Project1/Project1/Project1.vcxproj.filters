@@ -42,13 +42,16 @@
     <ClCompile Include="Budget.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="BudgetController.cpp">
+    <ClCompile Include="BudgetRules.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Group.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Menu.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ClassHelpers.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -80,7 +83,7 @@
     <ClInclude Include="Budget.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="BudgetController.h">
+    <ClInclude Include="BudgetRules.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Group.h">

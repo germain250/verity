@@ -1,4 +1,4 @@
-#include "BudgetController.h"
+#include "BudgetRules.h"
 
 // Determine the current status of an individual budget
 BudgetStatus BudgetSummary::Status(const std::string& date) const
@@ -148,7 +148,7 @@ void BudgetStats::Add(const BudgetSummary& summary, const std::string& date)
     }
 }
 
-namespace BudgetController
+namespace BudgetRules
 {
     // Aggregate all eligible expenses for an individual budget
     BudgetSummary AggregateBudget(

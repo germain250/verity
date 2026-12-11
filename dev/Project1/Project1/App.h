@@ -3,7 +3,7 @@
 #include "Transaction.h"
 #include "TransactionSummary.h"
 #include "Budget.h"
-#include "BudgetController.h"
+#include "BudgetRules.h"
 #include "Group.h"
 #include "Menu.h"
 
