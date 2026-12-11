@@ -10,6 +10,7 @@
 #include "TransactionController.h"
 #include "IncomeController.h"
 #include "ExpenseController.h"
+#include "BudgetController.h"
 
 class App
 {
@@ -26,26 +27,6 @@ private:
 	void ExecuteMenuAction(MenuAction action);
 
 	void AboutVerity();
-
-	// Authenticated Methods
-
-
-	void CreateBudget();
-
-	// Budget utilities
-	BudgetStats GetBudgetStats(
-		const std::string& excludedTransactionId = ""
-	) const;
-
-	Budget* SelectBudget(const std::string& title) const;
-
-	void ViewBudgets();
-
-	void DisplayBudgetDetails();
-
-	void UpdateBudget();
-
-	void DeleteBudget();
 
 	void CreateGroup();
 
@@ -66,6 +47,8 @@ private:
 	IncomeController _incomeController;
 
 	ExpenseController _expenseController;
+
+	BudgetController _budgetController;
 
 
 	// Transaction related
