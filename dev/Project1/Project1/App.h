@@ -6,10 +6,13 @@
 #include "BudgetRules.h"
 #include "Group.h"
 #include "Menu.h"
+#include "AuthController.h"
 
 class App
 {
 public:
+	App();
+
 	void Run();
 
 	~App();
@@ -81,7 +84,9 @@ private:
 	// Auth related
 	User* _activeUser = nullptr;
 	std::vector<User*> _users;
-	const User* GetUser(const std::string& userEmail) const;
+
+	AuthController _authController;
+
 
 	// Transaction related
 	std::vector<Transaction*> _transactions;

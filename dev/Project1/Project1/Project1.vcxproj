@@ -141,6 +141,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="App.cpp" />
+    <ClCompile Include="AuthController.cpp" />
     <ClCompile Include="Budget.cpp" />
     <ClCompile Include="BudgetRules.cpp" />
     <ClCompile Include="ClassHelpers.cpp" />
@@ -156,6 +157,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="App.h" />
+    <ClInclude Include="AuthController.h" />
     <ClInclude Include="Budget.h" />
     <ClInclude Include="BudgetRules.h" />
     <ClInclude Include="Console.h" />
