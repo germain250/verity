@@ -11,6 +11,7 @@
 #include "IncomeController.h"
 #include "ExpenseController.h"
 #include "BudgetController.h"
+#include "GroupController.h"
 
 class App
 {
@@ -28,14 +29,6 @@ private:
 
 	void AboutVerity();
 
-	void CreateGroup();
-
-	Group* SelectGroup(const std::string& title) const;
-
-	void InviteToGroup();
-
-	void JoinGroup();
-
 	// Auth related
 	User* _activeUser = nullptr;
 	std::vector<User*> _users;
@@ -49,6 +42,8 @@ private:
 	ExpenseController _expenseController;
 
 	BudgetController _budgetController;
+
+	GroupController _groupController;
 
 
 	// Transaction related

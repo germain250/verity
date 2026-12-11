@@ -12,7 +12,8 @@ App::App() :
 	_incomeController(_transactions, _activeUser),
 	_transactionController(_transactions, _activeUser),
 	_expenseController(_transactions, _activeUser),
-	_budgetController(_budgets, _activeUser, _transactions)
+	_budgetController(_budgets, _activeUser, _transactions),
+	_groupController(_groups, _activeUser)
 {
 }
 
@@ -95,7 +96,7 @@ void App::ExecuteMenuAction(MenuAction action)
 	case MenuAction::ListMyGroups:
 		break;
 	case MenuAction::CreateGroup:
-		CreateGroup();
+		_groupController.CreateGroup();
 		break;
 	case MenuAction::PendingInvitations:
 		break;
@@ -137,25 +138,4 @@ App::~App()
 	}
 	_users.clear();
 	_activeUser = nullptr;
-}
-
-void App::CreateGroup()
-{
-	if (_activeUser == nullptr) return;
-	Console::PrintHeader("Verity - Create Group");
-
-	const std::string name = Console::PromptText("Group name");
-
-	Group* group = new Group(name, _activeUser->UserID());
-
-	_groups.push_back(group);
-
-	Console::PrintSuccess("Successfully Created Group");
-}
-
-
-void App::InviteToGroup()
-{
-	if (_activeUser == nullptr) return;
-
 }
