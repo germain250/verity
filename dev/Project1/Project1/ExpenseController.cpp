@@ -11,7 +11,7 @@ ExpenseController::ExpenseController(std::vector<Transaction*>& transactions, Us
 
 }
 
-void ExpenseController::RecordExpense()
+void ExpenseController::RecordExpense(const BudgetStats& stats)
 {
 	if (_activeUser == nullptr) return; // validate session for safety
 
@@ -44,8 +44,6 @@ void ExpenseController::RecordExpense()
 	ExpenseCategory category = static_cast<ExpenseCategory>(choice - 1);
 
 	// Validate Expense against budget
-
-	const BudgetStats stats = {}; // want it to compile for now
 
 	const BudgetValidation validation = BudgetRules::ValidateExpense(stats, category, amount);
 

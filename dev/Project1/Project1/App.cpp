@@ -67,7 +67,7 @@ void App::ExecuteMenuAction(MenuAction action)
 		_expenseController.ViewExpenses();
 		break;
 	case MenuAction::AddExpense:
-		_expenseController.RecordExpense();
+		_expenseController.RecordExpense(_budgetController.GetBudgetStats());
 		break;
 	case MenuAction::UpdateExpense:
 		_expenseController.UpdateExpense();
