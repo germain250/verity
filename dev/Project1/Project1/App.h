@@ -7,6 +7,8 @@
 #include "Group.h"
 #include "Menu.h"
 #include "AuthController.h"
+#include "TransactionController.h"
+#include "IncomeController.h"
 
 class App
 {
@@ -22,33 +24,11 @@ private:
 	// A method that delegates the actions
 	void ExecuteMenuAction(MenuAction action);
 
-	void RegisterUser();
-
-	void LoginUser();
-
-	void LogoutUser();
-
 	void AboutVerity();
 
 	// Authenticated Methods
 
-	void RecordIncome();
-
 	void RecordExpense();
-
-	// A method to visualize statements
-
-	void RecentTransactions();
-
-	TransactionStats GetTransactionStats() const;
-
-	void FinancialSummary();
-
-	void ViewIncomes();
-
-	void UpdateIncome();
-
-	void DeleteIncome();
 
 	void ViewExpenses();
 
@@ -86,6 +66,10 @@ private:
 	std::vector<User*> _users;
 
 	AuthController _authController;
+
+	TransactionController _transactionController;
+
+	IncomeController _incomeController;
 
 
 	// Transaction related
