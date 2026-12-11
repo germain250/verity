@@ -2,9 +2,6 @@
 #include "Console.h"
 #include "Helper.h"
 #include <iostream>
-#include "Income.h"
-#include "Expense.h"
-#include <iomanip>
 
 
 App::App() : 

@@ -1,10 +1,4 @@
 #pragma once
-#include "User.h"
-#include "Transaction.h"
-#include "TransactionSummary.h"
-#include "Budget.h"
-#include "BudgetRules.h"
-#include "Group.h"
 #include "Menu.h"
 #include "AuthController.h"
 #include "TransactionController.h"
@@ -23,36 +17,25 @@ public:
 	~App();
 
 private:
+	// App Data
+	std::vector<Transaction*> _transactions;
+	std::vector<Budget*> _budgets;
+	std::vector<Group*> _groups;
+	std::vector<User*> _users;
+
+	// current session
+	User* _activeUser = nullptr;
+
+	// Controllers
+	AuthController _authController;
+	TransactionController _transactionController;
+	IncomeController _incomeController;
+	ExpenseController _expenseController;
+	BudgetController _budgetController;
+	GroupController _groupController;
 
 	// A method that delegates the actions
 	void ExecuteMenuAction(MenuAction action);
-
 	void AboutVerity();
-
-	// Auth related
-	User* _activeUser = nullptr;
-	std::vector<User*> _users;
-
-	AuthController _authController;
-
-	TransactionController _transactionController;
-
-	IncomeController _incomeController;
-
-	ExpenseController _expenseController;
-
-	BudgetController _budgetController;
-
-	GroupController _groupController;
-
-
-	// Transaction related
-	std::vector<Transaction*> _transactions;
-
-	// Budget
-	std::vector<Budget*> _budgets;
-
-	//Groups
-	std::vector<Group*> _groups;
 };
 
