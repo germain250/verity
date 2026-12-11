@@ -9,6 +9,7 @@
 #include "AuthController.h"
 #include "TransactionController.h"
 #include "IncomeController.h"
+#include "ExpenseController.h"
 
 class App
 {
@@ -28,13 +29,6 @@ private:
 
 	// Authenticated Methods
 
-	void RecordExpense();
-
-	void ViewExpenses();
-
-	void UpdateExpense();
-
-	void DeleteExpense();
 
 	void CreateBudget();
 
@@ -70,6 +64,8 @@ private:
 	TransactionController _transactionController;
 
 	IncomeController _incomeController;
+
+	ExpenseController _expenseController;
 
 
 	// Transaction related
