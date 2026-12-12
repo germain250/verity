@@ -145,7 +145,6 @@
     <ClCompile Include="Budget.cpp" />
     <ClCompile Include="BudgetController.cpp" />
     <ClCompile Include="BudgetRules.cpp" />
-    <ClCompile Include="ClassHelpers.cpp" />
     <ClCompile Include="Console.cpp" />
     <ClCompile Include="Expense.cpp" />
     <ClCompile Include="ExpenseController.cpp" />

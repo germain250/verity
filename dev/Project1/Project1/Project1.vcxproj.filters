@@ -13,120 +13,141 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Header Files\models">
+      <UniqueIdentifier>{128e41d4-676a-4b99-8b9d-6be78d46cf36}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\controllers">
+      <UniqueIdentifier>{fc53d779-b1fa-4cf1-903c-4e5600b1a272}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\models">
+      <UniqueIdentifier>{c8b5932e-0c1f-407f-8d6a-1c52c08b83e6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\controllers">
+      <UniqueIdentifier>{a517c0b4-4581-486e-bc2b-d86aa8e79f09}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\utils">
+      <UniqueIdentifier>{56ac32e4-a231-41f9-aec0-422d6c367761}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\types">
+      <UniqueIdentifier>{bc3d2f96-60c5-4609-bdf9-d58ebf7c2cf5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\utils">
+      <UniqueIdentifier>{8136bd4d-b4a2-4943-8293-62533493d13f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\types">
+      <UniqueIdentifier>{8ab5ec81-bb10-4e99-805b-49adcc5e5a3a}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Helper.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Console.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="User.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="App.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Transaction.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Income.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="Budget.cpp">
+      <Filter>Source Files\models</Filter>
     </ClCompile>
     <ClCompile Include="Expense.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Budget.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="BudgetRules.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\models</Filter>
     </ClCompile>
     <ClCompile Include="Group.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\models</Filter>
     </ClCompile>
-    <ClCompile Include="Menu.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="Income.cpp">
+      <Filter>Source Files\models</Filter>
     </ClCompile>
-    <ClCompile Include="ClassHelpers.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="Transaction.cpp">
+      <Filter>Source Files\models</Filter>
+    </ClCompile>
+    <ClCompile Include="User.cpp">
+      <Filter>Source Files\models</Filter>
     </ClCompile>
     <ClCompile Include="AuthController.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="TransactionController.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="IncomeController.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="ExpenseController.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\controllers</Filter>
     </ClCompile>
     <ClCompile Include="BudgetController.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\controllers</Filter>
+    </ClCompile>
+    <ClCompile Include="ExpenseController.cpp">
+      <Filter>Source Files\controllers</Filter>
     </ClCompile>
     <ClCompile Include="GroupController.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\controllers</Filter>
+    </ClCompile>
+    <ClCompile Include="IncomeController.cpp">
+      <Filter>Source Files\controllers</Filter>
+    </ClCompile>
+    <ClCompile Include="TransactionController.cpp">
+      <Filter>Source Files\controllers</Filter>
+    </ClCompile>
+    <ClCompile Include="Helper.cpp">
+      <Filter>Source Files\utils</Filter>
+    </ClCompile>
+    <ClCompile Include="Console.cpp">
+      <Filter>Source Files\utils</Filter>
+    </ClCompile>
+    <ClCompile Include="Menu.cpp">
+      <Filter>Source Files\types</Filter>
+    </ClCompile>
+    <ClCompile Include="BudgetRules.cpp">
+      <Filter>Source Files\types</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Helper.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Console.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="User.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="App.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="User.h">
+      <Filter>Header Files\models</Filter>
+    </ClInclude>
     <ClInclude Include="Transaction.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\models</Filter>
     </ClInclude>
     <ClInclude Include="Income.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\models</Filter>
     </ClInclude>
     <ClInclude Include="Expense.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="TransactionSummary.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\models</Filter>
     </ClInclude>
     <ClInclude Include="Budget.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="BudgetRules.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\models</Filter>
     </ClInclude>
     <ClInclude Include="Group.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Menu.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\models</Filter>
     </ClInclude>
     <ClInclude Include="AuthController.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="TransactionController.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="IncomeController.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="ExpenseController.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\controllers</Filter>
     </ClInclude>
     <ClInclude Include="BudgetController.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="ExpenseController.h">
+      <Filter>Header Files\controllers</Filter>
     </ClInclude>
     <ClInclude Include="GroupController.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="IncomeController.h">
+      <Filter>Header Files\controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="TransactionController.h">
+      <Filter>Header Files\controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="Console.h">
+      <Filter>Header Files\utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Helper.h">
+      <Filter>Header Files\utils</Filter>
+    </ClInclude>
+    <ClInclude Include="TransactionSummary.h">
+      <Filter>Header Files\types</Filter>
+    </ClInclude>
+    <ClInclude Include="BudgetRules.h">
+      <Filter>Header Files\types</Filter>
+    </ClInclude>
+    <ClInclude Include="Menu.h">
+      <Filter>Header Files\types</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
